@@ -4,12 +4,15 @@ const CACHE_VERSION = "v1";
 const PAGE_CACHE = `quiz-offline-pages-${CACHE_VERSION}`;
 const ASSET_CACHE = `quiz-offline-assets-${CACHE_VERSION}`;
 const CACHE_PREFIX = "quiz-offline-";
+const BASE = new URL("./", self.location.href).pathname;
+const STATIC_PREFIX = `${BASE}_next/static/`;
+const OFFLINE_PAGE = `${BASE}offline.html`;
 
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(PAGE_CACHE);
     // Offline fallback is available even if the initial document fetch fails.
-    await Promise.allSettled([cache.add("/offline.html"), cache.add("/")]);
+    await Promise.allSettled([cache.add(OFFLINE_PAGE), cache.add(BASE)]);
     await self.skipWaiting();
   })());
 });
@@ -26,8 +29,8 @@ self.addEventListener("activate", (event) => {
 function sameOriginPath(input) {
   try {
     const url = new URL(input, self.location.origin);
-    if (url.origin !== self.location.origin || !url.pathname.startsWith("/")) return null;
-    if (url.pathname.startsWith("/api/") || url.pathname === "/sw.js") return null;
+    if (url.origin !== self.location.origin || !url.pathname.startsWith(BASE)) return null;
+    if (url.pathname.startsWith(`${BASE}api/`) || url.pathname === self.location.pathname) return null;
     if (url.searchParams.has("_rsc") || url.searchParams.has("__rsc")) return null;
     return url.pathname;
   } catch {
@@ -40,13 +43,13 @@ function findFontAssets(css, cssPath) {
   for (const match of css.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi)) {
     const candidate = new URL(match[1], new URL(cssPath, self.location.origin));
     const path = sameOriginPath(candidate.href);
-    if (path?.startsWith("/_next/static/") && /\.(woff2?|ttf|otf)$/.test(path)) fonts.add(path);
+    if (path?.startsWith(STATIC_PREFIX) && /\.(woff2?|ttf|otf)$/.test(path)) fonts.add(path);
   }
   return [...fonts];
 }
 
 async function cacheAsset(path) {
-  if (!path.startsWith("/_next/static/")) return;
+  if (!path.startsWith(STATIC_PREFIX)) return;
   const cache = await caches.open(ASSET_CACHE);
   let response = await cache.match(path);
   if (!response) {
@@ -66,7 +69,7 @@ function findStaticAssets(html) {
   const tags = html.matchAll(/<(?:script|link)\b[^>]*(?:src|href)=["']([^"']+)["'][^>]*>/gi);
   for (const match of tags) {
     const path = sameOriginPath(match[1].replace(/&amp;/g, "&"));
-    if (path?.startsWith("/_next/static/")) assets.add(path);
+    if (path?.startsWith(STATIC_PREFIX)) assets.add(path);
   }
   return [...assets];
 }
@@ -75,7 +78,8 @@ async function cachePage(path) {
   const cache = await caches.open(PAGE_CACHE);
   if (await cache.match(path)) return;
   const response = await fetch(path, { headers: { Accept: "text/html" } });
-  if (!response.ok || !response.headers.get("content-type")?.includes("text/html")) return;
+  if (!response.ok || response.redirected ||
+      !response.headers.get("content-type")?.includes("text/html")) return;
   await cache.put(path, response.clone());
   const html = await response.text();
   await Promise.allSettled(findStaticAssets(html).map(cacheAsset));
@@ -110,13 +114,13 @@ self.addEventListener("fetch", (event) => {
         return response;
       } catch {
         const cache = await caches.open(PAGE_CACHE);
-        return (await cache.match(path)) || (await cache.match("/offline.html")) || Response.error();
+        return (await cache.match(path)) || (await cache.match(OFFLINE_PAGE)) || Response.error();
       }
     })());
     return;
   }
 
-  if (path.startsWith("/_next/static/")) {
+  if (path.startsWith(STATIC_PREFIX)) {
     event.respondWith((async () => {
       const cache = await caches.open(ASSET_CACHE);
       const cached = await cache.match(path);

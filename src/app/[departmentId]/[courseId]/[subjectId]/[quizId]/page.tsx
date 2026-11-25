@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { allQuizLocations, findQuizByPath } from "@/lib/quiz-catalog";
 import { QuizRunner } from "@/components/quiz-runner";
@@ -28,7 +29,7 @@ export default async function QuizPage({ params }: { params: Promise<RouteParams
   return (
     <main>
       <nav aria-label="Course hierarchy">
-        <a href="/">Catalog</a> / {location.department.title} / {location.course.title} / {location.subject.title}
+        <Link href="/">Catalog</Link> / {location.department.title} / {location.course.title} / {location.subject.title}
       </nav>
       <h1>{location.quiz.title}</h1>
       <p>{location.quiz.description}</p>

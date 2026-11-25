@@ -2,6 +2,11 @@
 
 import { useEffect } from "react";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const staticAssetPrefix = `${basePath}/_next/static/`;
+
+const pageUrl = (route: string) => `${basePath}${route.endsWith("/") ? route : `${route}/`}`;
+
 /** Register an offline service worker on production builds. No visual UI. */
 export function OfflineSupport({ quizPaths }: { quizPaths: string[] }) {
   useEffect(() => {
@@ -11,7 +16,7 @@ export function OfflineSupport({ quizPaths }: { quizPaths: string[] }) {
     let cancelled = false;
     async function register() {
       try {
-        await navigator.serviceWorker.register("/sw.js", { updateViaCache: "none" });
+        await navigator.serviceWorker.register(`${basePath}/sw.js`, { updateViaCache: "none" });
         const registration = await navigator.serviceWorker.ready;
         if (cancelled || !registration.active) return;
 
@@ -19,7 +24,7 @@ export function OfflineSupport({ quizPaths }: { quizPaths: string[] }) {
         const assetUrls = new Set<string>();
         const addAsset = (url: string) => {
           const parsed = new URL(url, location.href);
-          if (parsed.origin === location.origin && parsed.pathname.startsWith("/_next/static/")) {
+          if (parsed.origin === location.origin && parsed.pathname.startsWith(staticAssetPrefix)) {
             assetUrls.add(parsed.pathname);
           }
         };
@@ -29,7 +34,7 @@ export function OfflineSupport({ quizPaths }: { quizPaths: string[] }) {
 
         registration.active.postMessage({
           type: "WARM_QUIZ_CACHE",
-          routes: ["/", "/playground", location.pathname, ...quizPaths],
+          routes: [pageUrl("/"), pageUrl("/playground"), location.pathname, ...quizPaths.map(pageUrl)],
           assets: [...assetUrls],
         });
       } catch {
