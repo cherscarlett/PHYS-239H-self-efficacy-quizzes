@@ -1,3 +1,5 @@
+import type { FigureId } from "@/lib/figures";
+
 /** Content hierarchy: department > course > subject > quiz. */
 export type AnswerOption = {
   id: string;
@@ -5,18 +7,111 @@ export type AnswerOption = {
   hint?: string; // Answer-specific feedback for incorrect choices
 };
 
-export type QuestionPart = {
+export type PartCondition = {
+  part: string;
+  answer: string;
+};
+
+export type ChoicePart = {
   id: string;
+  kind?: "choice";
+  showIf?: PartCondition;
   prompt: string;
+  concept: string;
   options: AnswerOption[];
   correctOptionId: string;
-  explanation: string; // Shown after the learner answers correctly
+  explanation?: string; // Shown after the learner answers correctly
 };
+
+export type IncorrectAnswer = {
+  value: number;
+  hint: string;
+};
+
+export type NumericPart = {
+  id: string;
+  kind: "numeric";
+  showIf?: PartCondition;
+  prompt: string;
+  concept: string;
+  answer: number;
+  unit?: string;
+  tolerance?: number;
+  incorrectAnswers?: IncorrectAnswer[];
+  hint: string;
+  explanation?: string;
+};
+
+export type IncorrectExpression = {
+  value: string;
+  hint: string;
+};
+
+export type EquationAnswer = {
+  id: string;
+  value: string;
+};
+
+export type EquationPart = {
+  id: string;
+  kind: "equation";
+  showIf?: PartCondition;
+  prompt: string;
+  concept: string;
+  symbol?: string;
+  answer: string | (string | EquationAnswer)[];
+  incorrectAnswers?: IncorrectExpression[];
+  hint: string;
+  explanation?: string;
+};
+
+export type IncorrectText = {
+  value: string;
+  hint: string;
+};
+
+export type TextPart = {
+  id: string;
+  kind: "text";
+  showIf?: PartCondition;
+  prompt: string;
+  concept: string;
+  answer: string | string[];
+  incorrectAnswers?: IncorrectText[];
+  hint: string;
+  explanation?: string;
+};
+
+export type IncorrectQuantity = {
+  value: string;
+  hint: string;
+};
+
+export type QuantityField = {
+  symbol: string;
+  answer: string;
+  tolerance?: number;
+  incorrectAnswers?: IncorrectQuantity[];
+};
+
+export type QuantitiesPart = {
+  id: string;
+  kind: "quantities";
+  showIf?: PartCondition;
+  prompt: string;
+  concept: string;
+  fields: QuantityField[];
+  hint: string;
+  explanation?: string;
+};
+
+export type QuestionPart = ChoicePart | NumericPart | EquationPart | TextPart | QuantitiesPart;
 
 export type CoreQuestion = {
   id: string;
   kind: "core";
   prompt: string; // Shared context for the parts
+  figure?: FigureId;
   parts: QuestionPart[];
 };
 

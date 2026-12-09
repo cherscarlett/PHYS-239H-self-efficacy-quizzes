@@ -1,20 +1,40 @@
 import Link from "next/link";
-import { allQuizLocations, quizPath } from "@/lib/quiz-catalog";
+import { catalog, quizPath } from "@/lib/quiz-catalog";
+import styles from "./page.module.css";
 
 export default function HomePage() {
-  const locations = allQuizLocations();
-
   return (
     <main>
       <h1>Course catalog</h1>
       <p>Choose a quiz. Content is loaded from <code>src/data/catalog.json</code>.</p>
-      {locations.map((location) => (
-        <section key={quizPath(location)}>
-          <p>
-            {location.department.title} / {location.course.title} / {location.subject.title} / <Link href={quizPath(location)}>{location.quiz.title}</Link>
-          </p>
-        </section>
-      ))}
+      <ul className={styles.tree}>
+        {catalog.departments.map((department) => (
+          <li key={department.id}>
+            {department.title} ({department.id})
+            <ul>
+              {department.courses.map((course) => (
+                <li key={course.id}>
+                  {course.title} ({course.id})
+                  <ul>
+                    {course.subjects.map((subject) => (
+                      <li key={subject.id}>
+                        {subject.title}
+                        <ul>
+                          {subject.quizzes.map((quiz) => (
+                            <li key={quiz.id}>
+                              <Link href={quizPath({ department, course, subject, quiz })}>{quiz.title}</Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
     </main>
   );
 }

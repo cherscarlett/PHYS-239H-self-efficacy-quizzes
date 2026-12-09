@@ -1,5 +1,7 @@
 import type { Quiz } from "@/lib/quiz-types";
-import type { QuizSession } from "@/lib/quiz-engine";
+import {
+  canSubmit, isCorrectEntry, isPartActive, isTypedPart, type AnswerAttempt, type QuizSession,
+} from "@/lib/quiz-engine";
 
 const STORAGE_VERSION = 1;
 const STORAGE_PREFIX = "latex-quiz:session:v1:";
@@ -24,37 +26,57 @@ function isObject(value: unknown): value is Record<string, unknown> {
 /** Reject malformed progress and progress from a different version of the quiz. */
 export function isValidQuizSession(quiz: Quiz, value: unknown): value is QuizSession {
   if (!isObject(value)) return false;
-  const { questionIndex, partIndex, phase, selectedOptionId, lastIncorrectOptionId, attempts } = value;
+  const { questionIndex, partIndex, phase, selectedOptionId, enteredValue, lastIncorrectOptionId,
+    lastIncorrectEntry, attempts } = value;
 
   if (!Number.isInteger(questionIndex) || !Number.isInteger(partIndex) ||
       (questionIndex as number) < 0 || (partIndex as number) < 0 ||
       !["answering", "correct", "complete"].includes(String(phase)) ||
+      typeof enteredValue !== "string" ||
+      (lastIncorrectEntry !== null && typeof lastIncorrectEntry !== "string") ||
       !Array.isArray(attempts)) return false;
 
   if (phase === "complete") {
     if (questionIndex !== quiz.coreQuestionIds.length || partIndex !== 0 ||
-        selectedOptionId !== null || lastIncorrectOptionId !== null) return false;
+        selectedOptionId !== null || lastIncorrectOptionId !== null ||
+        enteredValue !== "" || lastIncorrectEntry !== null) return false;
   } else {
     if ((questionIndex as number) >= quiz.coreQuestionIds.length) return false;
     const core = quiz.questions.find((q) => q.id === quiz.coreQuestionIds[questionIndex as number]);
     const part = core?.parts[partIndex as number];
     if (!part) return false;
-    if (selectedOptionId !== null && !part.options.some((o) => o.id === selectedOptionId)) return false;
-    if (lastIncorrectOptionId !== null &&
-        !part.options.some((o) => o.id === lastIncorrectOptionId && o.id !== part.correctOptionId)) return false;
-    if (phase === "correct" && selectedOptionId !== part.correctOptionId) return false;
-    if (phase === "answering" && selectedOptionId === part.correctOptionId) return false;
+    if (isTypedPart(part)) {
+      if (selectedOptionId !== null || lastIncorrectOptionId !== null) return false;
+      if (typeof lastIncorrectEntry === "string" &&
+          (!canSubmit(part, lastIncorrectEntry) || isCorrectEntry(part, lastIncorrectEntry))) return false;
+      if (phase === "correct" && (lastIncorrectEntry !== null || !isCorrectEntry(part, enteredValue))) return false;
+    } else {
+      if (enteredValue !== "" || lastIncorrectEntry !== null) return false;
+      if (selectedOptionId !== null && !part.options.some((o) => o.id === selectedOptionId)) return false;
+      if (lastIncorrectOptionId !== null &&
+          !part.options.some((o) => o.id === lastIncorrectOptionId && o.id !== part.correctOptionId)) return false;
+      if (phase === "correct" && selectedOptionId !== part.correctOptionId) return false;
+      if (phase === "answering" && selectedOptionId === part.correctOptionId) return false;
+    }
   }
 
-  return attempts.every((attempt: unknown) => {
+  const attemptsValid = attempts.every((attempt: unknown) => {
     if (!isObject(attempt) || typeof attempt.questionId !== "string" ||
-        typeof attempt.partId !== "string" || typeof attempt.optionId !== "string" ||
-        typeof attempt.correct !== "boolean") return false;
+        typeof attempt.partId !== "string" || typeof attempt.correct !== "boolean") return false;
     const core = quiz.questions.find((q) => q.id === attempt.questionId);
     const part = core?.parts.find((p) => p.id === attempt.partId);
-    return Boolean(part?.options.some((o) => o.id === attempt.optionId)) &&
+    if (part && isTypedPart(part)) {
+      return typeof attempt.entry === "string" && canSubmit(part, attempt.entry) &&
+        attempt.correct === isCorrectEntry(part, attempt.entry);
+    }
+    return typeof attempt.optionId === "string" && Boolean(part?.options.some((o) => o.id === attempt.optionId)) &&
       attempt.correct === (attempt.optionId === part?.correctOptionId);
   });
+  if (!attemptsValid) return false;
+  if (phase === "complete") return true;
+  const core = quiz.questions.find((q) => q.id === quiz.coreQuestionIds[questionIndex as number]);
+  const part = core?.parts[partIndex as number];
+  return Boolean(core && part && isPartActive(core, part, attempts as AnswerAttempt[]));
 }
 
 function readRecord(

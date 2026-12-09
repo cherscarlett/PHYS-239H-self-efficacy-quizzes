@@ -1,0 +1,17 @@
+.container {
+  margin: 1em 0;
+}
+
+.figure {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.ball {
+  fill: Canvas;
+}
+
+.label {
+  font-family: KaTeX_Main, "Times New Roman", serif;
+}

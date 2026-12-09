@@ -1,0 +1,52 @@
+.option {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  margin: 0.5em 0;
+}
+
+.option p {
+  margin: 0;
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.entry p {
+  margin: 0;
+}
+
+.entryField {
+  flex: 1;
+  min-width: 0;
+}
+
+.quantities {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5em;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.quantity p {
+  margin: 0;
+  min-width: 2.5em;
+  text-align: right;
+}
+
+.quantity input[aria-invalid="true"] {
+  outline: 2px solid #c62828;
+}
+
+.concepts p {
+  margin: 0;
+}

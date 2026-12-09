@@ -29,7 +29,7 @@ export default async function QuizPage({ params }: { params: Promise<RouteParams
   return (
     <main>
       <nav aria-label="Course hierarchy">
-        <Link href="/">Catalog</Link> / {location.department.title} / {location.course.title} / {location.subject.title}
+        <Link href="/">Catalog</Link> / {location.department.title} ({location.department.id}) / {location.course.title} ({location.course.id}) / {location.subject.title}
       </nav>
       <h1>{location.quiz.title}</h1>
       <p>{location.quiz.description}</p>
