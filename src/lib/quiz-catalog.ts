@@ -45,8 +45,9 @@ function validateQuiz(
   quiz: Quiz,
   ids: (items: { id: string }[], where: string) => void,
 ) {
-  if (!quiz.title || !Array.isArray(quiz.questions) || quiz.questions.length === 0) {
-    throw new Error(`Quiz ${quiz.id} must have a title and at least one question`);
+  if (!quiz.title || !Array.isArray(quiz.questions) ||
+      !quiz.questions.some((question) => Array.isArray(question?.parts) && question.parts.length > 0)) {
+    throw new Error(`Quiz ${quiz.id} must have a title and at least one question with parts`);
   }
   ids(quiz.questions, `questions of ${quiz.id}`);
   if (!Array.isArray(quiz.coreQuestionIds) || quiz.coreQuestionIds.length === 0 ||
@@ -59,7 +60,7 @@ function validateQuiz(
     if (!questionMap.has(id)) throw new Error(`Missing core question ${id} in ${quiz.id}`);
   }
   for (const question of quiz.questions) {
-    if (question.kind !== "core" || !question.prompt || !Array.isArray(question.parts) || !question.parts.length) {
+    if (question.kind !== "core" || !question.prompt || !Array.isArray(question.parts)) {
       throw new Error(`Invalid core question: ${question.id}`);
     }
     if (!quiz.coreQuestionIds.includes(question.id)) {
@@ -207,7 +208,27 @@ function validateCondition(question: CoreQuestion, part: QuestionPart, where: st
   }
 }
 
-export const catalog = validateCatalog(rawCatalog);
+function withoutDrafts(data: Catalog): Catalog {
+  return {
+    ...data,
+    departments: data.departments.map((department) => ({
+      ...department,
+      courses: department.courses.map((course) => ({
+        ...course,
+        subjects: course.subjects.map((subject) => ({
+          ...subject,
+          quizzes: subject.quizzes.map((quiz) => {
+            const questions = quiz.questions.filter((question) => question.parts.length > 0);
+            const ready = new Set(questions.map((question) => question.id));
+            return { ...quiz, questions, coreQuestionIds: quiz.coreQuestionIds.filter((id) => ready.has(id)) };
+          }),
+        })),
+      })),
+    })),
+  };
+}
+
+export const catalog = withoutDrafts(validateCatalog(rawCatalog));
 
 export function allQuizLocations(): QuizLocation[] {
   return catalog.departments.flatMap((department) =>
