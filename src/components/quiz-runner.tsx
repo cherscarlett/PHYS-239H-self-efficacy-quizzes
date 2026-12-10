@@ -5,9 +5,10 @@ import { EquationInput, loadEquationEditor } from "@/components/equation-input";
 import { MathRenderer } from "@/components/math-renderer";
 import { QuestionFigure } from "@/components/question-figure";
 import {
-  acceptedAttempt, activePartLocations, advanceQuiz, canSubmit, completedParts, conceptsToStudy, currentPartIndex,
-  encodeQuantityEntries, enterValue, getCurrentCoreQuestion, getCurrentQuestion, hintForEntry,
-  incorrectQuantityFields, isTypedPart, quantityEntries, selectAnswer, startQuiz, submitAnswer, type QuizSession,
+  acceptedAttempt, activePartLocations, advanceQuiz, canSubmit, completedParts, conceptsToStudy,
+  encodeQuantityEntries, enterValue, getCurrentCoreQuestion, getCurrentQuestion, goToQuestion, hintForEntry,
+  incorrectQuantityFields, isBeforeCurrentPart, isTypedPart, quantityEntries, selectAnswer, startQuiz, submitAnswer,
+  type QuizSession,
 } from "@/lib/quiz-engine";
 import type { QuestionPart, Quiz } from "@/lib/quiz-types";
 import { restoreQuizProgress, saveQuizProgress } from "@/lib/quiz-session-storage";
@@ -102,6 +103,28 @@ function AnswerArea({
   );
 }
 
+function QuestionSwitcher({ count, current, onSelect }: {
+  count: number;
+  current: number;
+  onSelect: (questionIndex: number) => void;
+}) {
+  if (count < 2) return null;
+  return (
+    <nav aria-label="Core questions" className={styles.questions}>
+      {Array.from({ length: count }, (_, index) => (
+        <button
+          key={index}
+          type="button"
+          aria-current={index === current || undefined}
+          onClick={() => onSelect(index)}
+        >
+          Question {index + 1}
+        </button>
+      ))}
+    </nav>
+  );
+}
+
 export function QuizRunner({ quiz, sessionId }: { quiz: Quiz; sessionId: string }) {
   const [session, setSession] = useState<QuizSession>(() => startQuiz(quiz));
   const [restored, setRestored] = useState(false);
@@ -134,8 +157,14 @@ export function QuizRunner({ quiz, sessionId }: { quiz: Quiz; sessionId: string 
     : part?.options.find((o) => o.id === session.lastIncorrectOptionId)?.hint;
   const lastAttempt = session.attempts.findLast((attempt) =>
     attempt.questionId === coreQuestion?.id && attempt.partId === part?.id);
-  const currentIndex = currentPartIndex(quiz, session);
-  const reviewed = reviewIndex === null ? undefined : locations[reviewIndex];
+  const earlier = locations.filter((location) =>
+    acceptedAttempt(session, location) && isBeforeCurrentPart(session, location));
+  const reviewed = reviewIndex === null ? undefined : earlier[reviewIndex];
+  const switchQuestion = (questionIndex: number) => {
+    setReviewIndex(null);
+    setSession((prev) => goToQuestion(quiz, prev, questionIndex));
+  };
+  const questionCount = quiz.coreQuestionIds.length;
   const partNumber = (questionIndex: number, partIndex: number) => {
     const inQuestion = locations.filter((location) => location.questionIndex === questionIndex);
     return `part ${inQuestion.findIndex((location) => location.partIndex === partIndex) + 1} of ${inQuestion.length}`;
@@ -148,6 +177,7 @@ export function QuizRunner({ quiz, sessionId }: { quiz: Quiz; sessionId: string 
     const nextIndex = reviewIndex + 1;
     return (
       <section aria-labelledby="question-title">
+        <QuestionSwitcher count={questionCount} current={reviewed.questionIndex} onSelect={switchQuestion} />
         <p>Reviewing core question {reviewed.questionIndex + 1} of {quiz.coreQuestionIds.length}, {partNumber(reviewed.questionIndex, reviewed.partIndex)}</p>
         <h2 id="question-title">Question</h2>
         <MathRenderer content={reviewed.question.prompt} />
@@ -169,8 +199,8 @@ export function QuizRunner({ quiz, sessionId }: { quiz: Quiz; sessionId: string 
         <button type="button" disabled={reviewIndex === 0} onClick={() => setReviewIndex(reviewIndex - 1)}>
           Previous part
         </button>{" "}
-        <button type="button" onClick={() => setReviewIndex(nextIndex < currentIndex ? nextIndex : null)}>
-          {nextIndex < currentIndex ? "Next part" : session.phase === "complete" ? "Back to summary" : "Back to current part"}
+        <button type="button" onClick={() => setReviewIndex(nextIndex < earlier.length ? nextIndex : null)}>
+          {nextIndex < earlier.length ? "Next part" : session.phase === "complete" ? "Back to summary" : "Back to current part"}
         </button>
       </section>
     );
@@ -180,6 +210,7 @@ export function QuizRunner({ quiz, sessionId }: { quiz: Quiz; sessionId: string 
     const concepts = conceptsToStudy(quiz, session);
     return (
       <section aria-live="polite">
+        <QuestionSwitcher count={questionCount} current={-1} onSelect={switchQuestion} />
         <h2>Practice summary</h2>
         <p>Completed: {count} / {count} parts</p>
         {concepts.length > 0 && (
@@ -201,6 +232,7 @@ export function QuizRunner({ quiz, sessionId }: { quiz: Quiz; sessionId: string 
   const hasNext = done < count;
   return (
     <section aria-labelledby="question-title">
+      <QuestionSwitcher count={questionCount} current={session.questionIndex} onSelect={switchQuestion} />
       <p>Core question {session.questionIndex + 1} of {quiz.coreQuestionIds.length}, {partNumber(session.questionIndex, session.partIndex)}</p>
       <label htmlFor="quiz-progress">Parts completed</label>{" "}
       <progress id="quiz-progress" value={done} max={count}>{done} of {count}</progress>
@@ -244,8 +276,8 @@ export function QuizRunner({ quiz, sessionId }: { quiz: Quiz; sessionId: string 
           </button>
         </section>
       )}
-      {currentIndex > 0 && (
-        <button type="button" onClick={() => setReviewIndex(currentIndex - 1)}>Previous part</button>
+      {earlier.length > 0 && (
+        <button type="button" onClick={() => setReviewIndex(earlier.length - 1)}>Previous part</button>
       )}
       <button type="button" onClick={() => setSession(startQuiz(quiz))}>Restart quiz</button>
     </section>

@@ -16,7 +16,8 @@
                 {
                   "id": "rotational-kinematics",
                   "title": "Rotational Kinematics",
-                  "description": "Take notes and work the problem on paper, you will only be shown the problem and one step at a time on the screen.",
+                  "authors": "Cher Scarlett ('28) and Daisy Wiseman ('28)",
+                  "description": "Take notes and work the problem on paper as you go, you will only be shown the problem and one step at a time.",
                   "questions": [
                     {
                       "id": "q-garden-hose",
@@ -29,10 +30,10 @@
                           "prompt": "What physical quantity is the problem looking for?",
                           "concept": "Arc length",
                           "options": [
-                            { "id": "a", "text": "Chord length", "hint": "Draw a diagram to help visualize and gain intuition, showing the reel as a circle of radius $10\\,\\mathrm{cm}$ and the path the hose follows as it winds onto the rim. A chord is the straight line joining two points on the circle." },
+                            { "id": "a", "text": "Chord length", "hint": "Draw a diagram to help visualize and gain intuition, showing the reel as a circle of radius $10\\,\\mathrm{cm}$ and the path the hose follows as it winds onto the rim. Compare that path with a chord of the circle." },
                             { "id": "b", "text": "Arc length" },
-                            { "id": "c", "text": "Sector length", "hint": "Draw a diagram to help visualize and gain intuition, showing the reel as a circle of radius $10\\,\\mathrm{cm}$ and the path the hose follows as it winds onto the rim. A sector is the region of the circle bounded by two radii and the arc between them." },
-                            { "id": "d", "text": "Segment displacement", "hint": "Draw a diagram to help visualize and gain intuition, showing the reel as a circle of radius $10\\,\\mathrm{cm}$ and the path the hose follows as it winds onto the rim. Displacement is the straight-line change in position between two points." }
+                            { "id": "c", "text": "Sector length", "hint": "Draw a diagram to help visualize and gain intuition, showing the reel as a circle of radius $10\\,\\mathrm{cm}$ and the path the hose follows as it winds onto the rim. Compare that path with a sector of the circle." },
+                            { "id": "d", "text": "Segment displacement", "hint": "Draw a diagram to help visualize and gain intuition, showing the reel as a circle of radius $10\\,\\mathrm{cm}$ and the path the hose follows as it winds onto the rim. Compare that path with the straight line between its starting and ending points." }
                           ],
                           "correctOptionId": "b",
                           "explanation": "The hose meets the reel $10\\,\\mathrm{cm}$ from its axis and moves with the reel's surface there, so the length of hose wound equals the distance a point at that radius travels along its circular path, which is the arc length it traces."
@@ -49,10 +50,10 @@
                             { "id": "final-velocity", "value": "s = \\left(\\frac{v + v_0}{2}\\right) t" }
                           ],
                           "incorrectAnswers": [
-                            { "value": "s = v t", "hint": "Write down relevant equations: $s = vt$ holds only for motion at constant velocity, whereas the hose starts from rest and its velocity increases steadily throughout the $3.00\\,\\mathrm{s}$ interval." },
+                            { "value": "s = v t", "hint": "Consider whether the hose moves at a single velocity throughout the $3.00\\,\\mathrm{s}$." },
                             { "value": "r \\theta = s", "hint": "Proper formulae should have the isolated variable in the left assignment of the equation." }
                           ],
-                          "hint": "Write down relevant equations: the equation should have $s$ as its isolated variable and relate the length of hose wound to the reel's rotation or to the hose's motion along its path."
+                          "hint": "Write down relevant equations for the length of hose that winds onto the reel."
                         },
                         {
                           "id": "velocity",
@@ -62,7 +63,7 @@
                           "concept": "Final velocity",
                           "symbol": "",
                           "answer": "v",
-                          "hint": "Write down knowns and unknowns: list the quantities the problem states, then identify the variable in $s = \\left(\\frac{v + v_0}{2}\\right) t$, other than $s$, that is not among them."
+                          "hint": "Write down knowns and unknowns, and compare them with the variables in your equation."
                         },
                         {
                           "id": "velocity-quantity",
@@ -71,7 +72,7 @@
                           "prompt": "What physical quantity does $v$ represent?",
                           "concept": "Final velocity",
                           "answer": "final velocity",
-                          "hint": "Draw a diagram to help visualize and gain intuition, marking the hose's velocity at the start and at the end of the $3.00\\,\\mathrm{s}$ interval. In $s = \\left(\\frac{v + v_0}{2}\\right) t$, $v_0$ is the velocity at the start."
+                          "hint": "Compare $v$ with $v_0$ in the equation you wrote."
                         },
                         {
                           "id": "velocity-knowns",
@@ -83,7 +84,7 @@
                             { "symbol": "v_0", "answer": "0 m/s" },
                             { "symbol": "t", "answer": "3.00 s" }
                           ],
-                          "hint": "Write down knowns and unknowns: record each value the problem states together with its units. The reel is initially at rest, so the hose's initial velocity is zero."
+                          "hint": "Write down knowns and unknowns, with their units. Reread how the problem describes the reel at the start."
                         },
                         {
                           "id": "velocity-average",
@@ -92,7 +93,7 @@
                           "prompt": "What does $\\frac{v + v_0}{2}$ represent in $s = \\left(\\frac{v + v_0}{2}\\right) t$?",
                           "concept": "Average velocity",
                           "options": [
-                            { "id": "a", "text": "The hose's average velocity over the interval, since the mean of the initial and final velocities gives the average velocity for any kind of motion.", "hint": "Write down knowns and unknowns: the reel's angular acceleration is a constant $15\\,\\mathrm{rad/s^2}$, so the hose's velocity changes steadily with time. When velocity changes unevenly, its average over an interval generally differs from the mean of its initial and final values." },
+                            { "id": "a", "text": "The hose's average velocity over the interval, since the mean of the initial and final velocities gives the average velocity for any kind of motion.", "hint": "Consider a car that waits at a red light for most of a minute and then speeds up quickly. Would the mean of its first and last velocities equal its average velocity over that minute?" },
                             { "id": "b", "text": "The hose's average velocity over the interval: with constant acceleration its velocity changes steadily with time, so the average is the mean of the initial and final values." }
                           ],
                           "correctOptionId": "b"
@@ -104,8 +105,8 @@
                           "prompt": "What is the role of the factor $t$ in $s = \\left(\\frac{v + v_0}{2}\\right) t$?",
                           "concept": "Average velocity",
                           "options": [
-                            { "id": "a", "text": "The average velocity gives the distance traveled along the path per unit time, so multiplying it by the elapsed time $t$ gives the length of hose wound." },
-                            { "id": "b", "text": "Multiplying any of the hose's velocities, initial, final or average, by the elapsed time $t$ gives the length of hose wound.", "hint": "Write down knowns and unknowns: the hose starts from rest, so its initial velocity multiplied by $t$ gives zero, yet a length of hose is wound onto the reel." }
+                            { "id": "a", "text": "Multiplying the hose's average velocity by the elapsed time $t$ gives the length of hose wound." },
+                            { "id": "b", "text": "Multiplying any of the hose's velocities, initial, final or average, by the elapsed time $t$ gives the length of hose wound.", "hint": "Consider a car pulling away from a stop sign. How far would its initial velocity alone carry it?" }
                           ],
                           "correctOptionId": "a"
                         },
@@ -120,7 +121,7 @@
                             { "id": "acceleration", "value": "v = v_0 + a t" },
                             { "id": "angular-velocity", "value": "v = r \\omega" }
                           ],
-                          "hint": "Write down relevant equations: the hose's final velocity follows either from its acceleration along its path or from the reel's final angular velocity."
+                          "hint": "Write down relevant equations for the hose's velocity at the end of the interval."
                         },
                         {
                           "id": "velocity-acceleration",
@@ -130,7 +131,7 @@
                           "concept": "Tangential acceleration",
                           "symbol": "",
                           "answer": "a",
-                          "hint": "Write down knowns and unknowns: list the quantities the problem states, then identify the variable in $v = v_0 + at$, other than $v$, that is not among them."
+                          "hint": "Write down knowns and unknowns, and compare them with the variables in your equation."
                         },
                         {
                           "id": "velocity-acceleration-quantity",
@@ -139,7 +140,7 @@
                           "prompt": "What physical quantity does $a$ represent?",
                           "concept": "Tangential acceleration",
                           "answer": ["tangential acceleration", "linear acceleration"],
-                          "hint": "Draw a diagram to help visualize and gain intuition, marking the direction of the hose's motion as it winds onto the rim. In $v = v_0 + at$, $a$ is the rate at which the hose's speed along that direction changes."
+                          "hint": "Draw a diagram to help visualize and gain intuition, marking the direction of the hose's motion as it winds onto the rim."
                         },
                         {
                           "id": "velocity-acceleration-equation",
@@ -149,8 +150,8 @@
                           "concept": "Tangential acceleration",
                           "symbol": "",
                           "answer": "a = r\\alpha",
-                          "incorrectAnswers": [{ "value": "a", "hint": "Write down relevant equations: $a$ must be written in terms of quantities the problem gives." }],
-                          "hint": "Write down relevant equations: the problem gives the reel's angular acceleration, so choose the equation that converts $\\alpha$ into the acceleration of a point on the rim at radius $r$."
+                          "incorrectAnswers": [{ "value": "a", "hint": "Write down relevant equations. $a$ must be written in terms of quantities the problem gives." }],
+                          "hint": "Write down relevant equations. Consider how the hose moves relative to the reel's rim."
                         },
                         {
                           "id": "velocity-acceleration-knowns",
@@ -162,7 +163,7 @@
                             { "symbol": "r", "answer": "10 cm" },
                             { "symbol": "\\alpha", "answer": "15 rad/s^2" }
                           ],
-                          "hint": "Write down knowns and unknowns: record each value the problem states together with its units."
+                          "hint": "Write down knowns and unknowns, with their units."
                         },
                         {
                           "id": "velocity-a-t",
@@ -171,9 +172,9 @@
                           "prompt": "What does the term $at$ represent in $v = v_0 + at$?",
                           "concept": "Motion with constant acceleration",
                           "options": [
-                            { "id": "a", "text": "The distance the hose travels during the interval because of its acceleration, since the acceleration acts on the hose for the entire time $t$.", "hint": "Check the units: $a$ in $\\mathrm{m/s^2}$ multiplied by $t$ in seconds gives $\\mathrm{m/s}$, the units of velocity." },
-                            { "id": "b", "text": "The change in the hose's velocity over the interval: acceleration is the rate at which velocity changes, so a constant acceleration $a$ sustained for a time $t$ changes the velocity by $at$." },
-                            { "id": "c", "text": "The hose's average velocity over the interval, obtained by multiplying its acceleration by the elapsed time $t$.", "hint": "Write down relevant equations: in $v = v_0 + at$, adding $at$ to the velocity at the start of the interval gives the velocity at the end. Consider what that makes $at$." }
+                            { "id": "a", "text": "The distance the hose travels during the interval because of its acceleration, since the acceleration acts on the hose for the entire time $t$.", "hint": "Check the units of $at$." },
+                            { "id": "b", "text": "The change in the hose's velocity over the interval, since acceleration is the rate at which its velocity changes." },
+                            { "id": "c", "text": "The hose's average velocity over the interval, obtained by multiplying its acceleration by the elapsed time $t$.", "hint": "Consider how the hose's velocity changes during the interval." }
                           ],
                           "correctOptionId": "b"
                         },
@@ -184,10 +185,10 @@
                           "prompt": "What does the product $r\\alpha$ represent in $a = r\\alpha$?",
                           "concept": "Tangential acceleration",
                           "options": [
-                            { "id": "a", "text": "The total acceleration of a point at radius $r$, combining the tangential and centripetal parts of its acceleration as the reel turns.", "hint": "Draw a diagram to help visualize and gain intuition, resolving the acceleration of a point on the rim into a component along its path and a component toward the axis. Identify which component changes the point's speed." },
-                            { "id": "b", "text": "The centripetal acceleration that keeps a point at radius $r$ on its circular path, directed toward the axis as the reel turns.", "hint": "Draw a diagram to help visualize and gain intuition, marking the centripetal acceleration of a point on the rim. It points toward the axis and has magnitude $r\\omega^2$, which depends on the reel's angular velocity." },
-                            { "id": "c", "text": "The reel's angular acceleration at radius $r$, since a point farther from the axis has a greater angular acceleration than a point closer to it.", "hint": "Check the units: $r$ in meters multiplied by $\\alpha$ in $\\mathrm{rad/s^2}$ gives $\\mathrm{m/s^2}$. Every point of the rigid reel shares the same angular acceleration." },
-                            { "id": "d", "text": "The tangential acceleration at radius $r$: a point there moves at speed $r\\omega$, so as $\\omega$ changes at the rate $\\alpha$, its speed along the circle changes at the rate $r\\alpha$." }
+                            { "id": "a", "text": "The total acceleration of a point at radius $r$, combining the tangential and centripetal parts of its acceleration as the reel turns.", "hint": "Draw a diagram to help visualize and gain intuition, marking each acceleration of a point on the rim." },
+                            { "id": "b", "text": "The centripetal acceleration that keeps a point at radius $r$ on its circular path, directed toward the axis as the reel turns.", "hint": "Consider what you found $a$ to represent earlier in this problem." },
+                            { "id": "c", "text": "The reel's angular acceleration at radius $r$, since a point farther from the axis has a greater angular acceleration than a point closer to it.", "hint": "Check the units of $r\\alpha$." },
+                            { "id": "d", "text": "The tangential acceleration of a point at radius $r$, which changes its speed along the circular path as the reel turns." }
                           ],
                           "correctOptionId": "d"
                         },
@@ -199,7 +200,7 @@
                           "concept": "Angular velocity",
                           "symbol": "",
                           "answer": "\\omega",
-                          "hint": "Write down knowns and unknowns: list the quantities the problem states, then identify the variable in $v = r\\omega$, other than $v$, that is not among them."
+                          "hint": "Write down knowns and unknowns, and compare them with the variables in your equation."
                         },
                         {
                           "id": "velocity-angular-velocity-quantity",
@@ -208,7 +209,7 @@
                           "prompt": "What physical quantity does $\\omega$ represent?",
                           "concept": "Angular velocity",
                           "answer": "final angular velocity",
-                          "hint": "Draw a diagram to help visualize and gain intuition, marking the reel's rate of rotation at the start and at the end of the interval. In $v = r\\omega$, $v$ is the hose's velocity at the end of the interval."
+                          "hint": "Consider which instant your equation for the hose's velocity describes."
                         },
                         {
                           "id": "velocity-angular-velocity-equation",
@@ -218,7 +219,7 @@
                           "concept": "Rotation with constant angular acceleration",
                           "symbol": "",
                           "answer": "\\omega = \\omega_0 + \\alpha t",
-                          "hint": "Write down relevant equations: the reel starts from rest and turns with a constant angular acceleration, so choose the equation for angular velocity in terms of $\\omega_0$, $\\alpha$ and $t$."
+                          "hint": "Write down relevant equations for the reel's angular velocity at the end of the interval."
                         },
                         {
                           "id": "velocity-angular-velocity-knowns",
@@ -231,7 +232,7 @@
                             { "symbol": "\\omega_0", "answer": "0 rad/s" },
                             { "symbol": "\\alpha", "answer": "15 rad/s^2" }
                           ],
-                          "hint": "Write down knowns and unknowns: record each value the problem states together with its units. A reel that is initially at rest has an initial angular velocity of zero."
+                          "hint": "Write down knowns and unknowns, with their units. Reread how the problem describes the reel at the start."
                         },
                         {
                           "id": "velocity-r-omega",
@@ -240,9 +241,9 @@
                           "prompt": "What does the product $r\\omega$ represent in $v = r\\omega$?",
                           "concept": "Tangential speed",
                           "options": [
-                            { "id": "a", "text": "The angular velocity of a point at radius $r$, since points at different distances from the axis rotate at different angular velocities.", "hint": "Check the units: $r$ in meters multiplied by $\\omega$ in $\\mathrm{rad/s}$ gives $\\mathrm{m/s}$. Every point of the rigid reel shares the same angular velocity." },
-                            { "id": "b", "text": "The arc length traced by a point at radius $r$, since the reel's rotation through $\\omega$ carries that point along its circular path.", "hint": "Check the units: $r$ in meters multiplied by $\\omega$ in $\\mathrm{rad/s}$ gives $\\mathrm{m/s}$, the units of speed." },
-                            { "id": "c", "text": "The speed of a point at radius $r$ along its circular path, which is the speed of the hose: each radian of rotation carries a point at radius $r$ a distance $r$ along its arc, and the reel turns through $\\omega$ radians per unit time." }
+                            { "id": "a", "text": "The angular velocity of a point at radius $r$, since points at different distances from the axis rotate at different angular velocities.", "hint": "Check the units of $r\\omega$." },
+                            { "id": "b", "text": "The arc length traced by a point at radius $r$, since the reel's rotation through $\\omega$ carries that point along its circular path.", "hint": "Check the units of $r\\omega$." },
+                            { "id": "c", "text": "The speed of a point at radius $r$ along its circular path, since each radian of rotation carries that point a distance $r$." }
                           ],
                           "correctOptionId": "c"
                         },
@@ -253,9 +254,9 @@
                           "prompt": "What does the term $\\alpha t$ represent in $\\omega = \\omega_0 + \\alpha t$?",
                           "concept": "Rotation with constant angular acceleration",
                           "options": [
-                            { "id": "a", "text": "The change in the reel's angular velocity over the interval: angular acceleration is the rate at which angular velocity changes, so a constant angular acceleration $\\alpha$ sustained for a time $t$ changes the angular velocity by $\\alpha t$." },
-                            { "id": "b", "text": "The angular displacement of the reel during the interval because of its angular acceleration, since the angular acceleration acts on the reel for the entire time $t$.", "hint": "Check the units: $\\alpha$ in $\\mathrm{rad/s^2}$ multiplied by $t$ in seconds gives $\\mathrm{rad/s}$, the units of angular velocity." },
-                            { "id": "c", "text": "The reel's average angular velocity over the interval, obtained by multiplying its angular acceleration by the elapsed time $t$.", "hint": "Write down relevant equations: in $\\omega = \\omega_0 + \\alpha t$, adding $\\alpha t$ to the angular velocity at the start of the interval gives the angular velocity at the end. Consider what that makes $\\alpha t$." }
+                            { "id": "a", "text": "The change in the reel's angular velocity over the interval, which is zero for a reel turning at a constant rate." },
+                            { "id": "b", "text": "The angular displacement of the reel during the interval because of its angular acceleration, since the angular acceleration acts on the reel for the entire time $t$.", "hint": "Check the units of $\\alpha t$." },
+                            { "id": "c", "text": "The reel's average angular velocity over the interval, obtained by multiplying its angular acceleration by the elapsed time $t$.", "hint": "Consider how the reel's angular velocity changes during the interval." }
                           ],
                           "correctOptionId": "a"
                         },
@@ -267,7 +268,7 @@
                           "concept": "Tangential acceleration",
                           "symbol": "",
                           "answer": "a",
-                          "hint": "Write down knowns and unknowns: list the quantities the problem states, then identify the variable in $s = v_0 t + \\frac{1}{2} a t^2$, other than $s$, that is not among them."
+                          "hint": "Write down knowns and unknowns, and compare them with the variables in your equation."
                         },
                         {
                           "id": "acceleration-quantity",
@@ -276,7 +277,7 @@
                           "prompt": "What physical quantity does $a$ represent?",
                           "concept": "Tangential acceleration",
                           "answer": ["tangential acceleration", "linear acceleration"],
-                          "hint": "Draw a diagram to help visualize and gain intuition, marking the direction of the hose's motion as it winds onto the rim. In $s = v_0 t + \\frac{1}{2} a t^2$, $a$ is the rate at which the hose's speed along that direction changes."
+                          "hint": "Draw a diagram to help visualize and gain intuition, marking the direction of the hose's motion as it winds onto the rim."
                         },
                         {
                           "id": "c",
@@ -287,10 +288,9 @@
                           "symbol": "",
                           "answer": "a = r\\alpha",
                           "incorrectAnswers": [
-                            { "value": "a", "hint": "Write down relevant equations: $a$ must be written in terms of quantities the problem gives." }
+                            { "value": "a", "hint": "Write down relevant equations. $a$ must be written in terms of quantities the problem gives." }
                           ],
-                          "hint": "Write down relevant equations: the problem gives the reel's angular acceleration, so choose the equation that converts $\\alpha$ into the acceleration of a point on the rim at radius $r$.",
-                          "explanation": "Equations such as $s = v_0 t + \\frac{1}{2} a t^2$ apply when the acceleration is constant. The reel's angular acceleration is constant, so the hose's acceleration, $a = r\\alpha$, is constant as well."
+                          "hint": "Write down relevant equations. Consider how the hose moves relative to the reel's rim."
                         },
                         {
                           "id": "acceleration-knowns",
@@ -304,7 +304,7 @@
                             { "symbol": "r", "answer": "10 cm" },
                             { "symbol": "\\alpha", "answer": "15 rad/s^2" }
                           ],
-                          "hint": "Write down knowns and unknowns: record each value the problem states together with its units. The reel is initially at rest, so the hose's initial velocity is zero."
+                          "hint": "Write down knowns and unknowns, with their units. Reread how the problem describes the reel at the start."
                         },
                         {
                           "id": "acceleration-v0t",
@@ -314,8 +314,8 @@
                           "concept": "Motion with constant acceleration",
                           "options": [
                             { "id": "a", "text": "The distance the hose would travel in time $t$ if it continued moving at its initial velocity, with no acceleration." },
-                            { "id": "b", "text": "The distance the hose travels in time $t$ while moving at its average velocity over the interval.", "hint": "Write down knowns and unknowns: $v_0$ is the hose's velocity at the start of the interval, and the tangential acceleration changes that velocity as time passes." },
-                            { "id": "c", "text": "The total distance the hose travels over the interval, since distance equals velocity multiplied by the elapsed time.", "hint": "Write down knowns and unknowns: the hose starts from rest, so $v_0 t = 0$ here, yet a length of hose is wound onto the reel." }
+                            { "id": "b", "text": "The distance the hose travels in time $t$ while moving at its average velocity over the interval.", "hint": "Consider what the subscript 0 in $v_0$ denotes." },
+                            { "id": "c", "text": "The total distance the hose travels over the interval, since distance equals velocity multiplied by the elapsed time.", "hint": "Consider a car pulling away from a stop sign. How far would its initial velocity alone carry it?" }
                           ],
                           "correctOptionId": "a"
                         },
@@ -326,9 +326,9 @@
                           "prompt": "What does the term $\\frac{1}{2} a t^2$ represent in $s = v_0 t + \\frac{1}{2} a t^2$?",
                           "concept": "Motion with constant acceleration",
                           "options": [
-                            { "id": "a", "text": "The additional distance produced by the velocity the hose gains, $at$, acting over the entire time $t$.", "hint": "Write down relevant equations: from $v = v_0 + at$, the velocity the hose gains is zero at the start of the interval and reaches $at$ only at the end." },
-                            { "id": "b", "text": "The additional distance due to the acceleration: the velocity gained increases steadily from zero to $at$, so its average over the time $t$ is $\\frac{1}{2} a t$." },
-                            { "id": "c", "text": "The additional distance due to the acceleration, with the factor $\\frac{1}{2}$ compensating for the squaring of the time $t$.", "hint": "Write down relevant equations: from $v = v_0 + at$, the velocity the hose gains increases steadily from zero to $at$ over the interval. Consider its average value." }
+                            { "id": "a", "text": "The additional distance produced by the velocity the hose gains, $at$, acting over the entire time $t$.", "hint": "Consider how the velocity the hose gains changes over the interval." },
+                            { "id": "b", "text": "The additional distance due to the velocity the hose gains, which grows steadily from zero to $at$." },
+                            { "id": "c", "text": "The additional distance due to the acceleration, with the factor $\\frac{1}{2}$ compensating for the squaring of the time $t$.", "hint": "Consider how the velocity the hose gains changes over the interval." }
                           ],
                           "correctOptionId": "b"
                         },
@@ -339,10 +339,10 @@
                           "prompt": "What does the product $r\\alpha$ represent in $a = r\\alpha$?",
                           "concept": "Tangential acceleration",
                           "options": [
-                            { "id": "a", "text": "The total acceleration of a point at radius $r$, combining the tangential and centripetal parts of its acceleration as the reel turns.", "hint": "Draw a diagram to help visualize and gain intuition, resolving the acceleration of a point on the rim into a component along its path and a component toward the axis. Identify which component changes the point's speed." },
-                            { "id": "b", "text": "The centripetal acceleration that keeps a point at radius $r$ on its circular path, directed toward the axis as the reel turns.", "hint": "Draw a diagram to help visualize and gain intuition, marking the centripetal acceleration of a point on the rim. It points toward the axis and has magnitude $r\\omega^2$, which depends on the reel's angular velocity." },
-                            { "id": "c", "text": "The reel's angular acceleration at radius $r$, since a point farther from the axis has a greater angular acceleration than a point closer to it.", "hint": "Check the units: $r$ in meters multiplied by $\\alpha$ in $\\mathrm{rad/s^2}$ gives $\\mathrm{m/s^2}$. Every point of the rigid reel shares the same angular acceleration." },
-                            { "id": "d", "text": "The tangential acceleration at radius $r$: a point there moves at speed $r\\omega$, so as $\\omega$ changes at the rate $\\alpha$, its speed along the circle changes at the rate $r\\alpha$." }
+                            { "id": "a", "text": "The total acceleration of a point at radius $r$, combining the tangential and centripetal parts of its acceleration as the reel turns.", "hint": "Draw a diagram to help visualize and gain intuition, marking each acceleration of a point on the rim." },
+                            { "id": "b", "text": "The centripetal acceleration that keeps a point at radius $r$ on its circular path, directed toward the axis as the reel turns.", "hint": "Consider what you found $a$ to represent earlier in this problem." },
+                            { "id": "c", "text": "The reel's angular acceleration at radius $r$, since a point farther from the axis has a greater angular acceleration than a point closer to it.", "hint": "Check the units of $r\\alpha$." },
+                            { "id": "d", "text": "The tangential acceleration of a point at radius $r$, which changes its speed along the circular path as the reel turns." }
                           ],
                           "correctOptionId": "d"
                         },
@@ -354,7 +354,7 @@
                           "concept": "Angular displacement",
                           "symbol": "",
                           "answer": "\\theta",
-                          "hint": "Write down knowns and unknowns: list the quantities the problem states, then identify the variable in $s = r\\theta$, other than $s$, that is not among them."
+                          "hint": "Write down knowns and unknowns, and compare them with the variables in your equation."
                         },
                         {
                           "id": "angular-displacement-quantity",
@@ -363,7 +363,7 @@
                           "prompt": "What physical quantity does $\\theta$ represent?",
                           "concept": "Angular displacement",
                           "answer": "angular displacement",
-                          "hint": "Draw a diagram to help visualize and gain intuition, marking the angle through which the reel turns as it winds in the hose. Name the quantity that describes this change in the reel's angular position."
+                          "hint": "Draw a diagram to help visualize and gain intuition, marking the reel's position at the start and at the end of the interval."
                         },
                         {
                           "id": "angular-displacement-equation",
@@ -373,8 +373,7 @@
                           "concept": "Rotation with constant angular acceleration",
                           "symbol": "",
                           "answer": "\\theta = \\omega_0 t + \\frac{1}{2} \\alpha t^2",
-                          "hint": "Write down relevant equations: the reel starts from rest and turns with a constant angular acceleration, so choose the equation for angular displacement in terms of $\\omega_0$, $\\alpha$ and $t$.",
-                          "explanation": "Equations such as $\\theta = \\omega_0 t + \\frac{1}{2} \\alpha t^2$ apply when the angular acceleration is constant, and the reel's angular acceleration is constant throughout the interval."
+                          "hint": "Write down relevant equations for the angle through which the reel turns during the interval."
                         },
                         {
                           "id": "angular-displacement-knowns",
@@ -388,7 +387,7 @@
                             { "symbol": "t", "answer": "3.00 s" },
                             { "symbol": "\\alpha", "answer": "15 rad/s^2" }
                           ],
-                          "hint": "Write down knowns and unknowns: record each value the problem states together with its units. A reel that is initially at rest has an initial angular velocity of zero."
+                          "hint": "Write down knowns and unknowns, with their units. Reread how the problem describes the reel at the start."
                         },
                         {
                           "id": "angular-displacement-r-theta",
@@ -398,9 +397,9 @@
                           "concept": "Arc length",
                           "options": [
                             { "id": "a", "text": "The straight-line displacement of a point at radius $r$ between its initial and final positions, which $r\\theta$ matches closely only for small angles of rotation.", "hint": "Draw a diagram to help visualize and gain intuition, tracing the path a point on the rim follows as the reel turns. Compare that path with the straight line between the point's initial and final positions." },
-                            { "id": "b", "text": "The speed of a point at radius $r$, obtained by converting the reel's rate of rotation into a rate of travel along the circle at that radius.", "hint": "Check the units: $r$ in meters multiplied by $\\theta$ in radians gives meters, the units of length." },
-                            { "id": "c", "text": "The arc length at radius $r$: an angle in radians is the ratio of arc length to radius, so a rotation through $\\theta$ carries a point at radius $r$ a distance $r\\theta$ along its arc." },
-                            { "id": "d", "text": "The arc length at radius $r$ for an angle measured in radians, degrees or revolutions, since multiplying by the radius converts any angle into a length.", "hint": "Check the units: in one revolution, $\\theta = 2\\pi\\,\\mathrm{rad}$ and the length of hose wound is the circumference, $2\\pi r$." }
+                            { "id": "b", "text": "The speed of a point at radius $r$, obtained by converting the reel's rate of rotation into a rate of travel along the circle at that radius.", "hint": "Check the units of $r\\theta$." },
+                            { "id": "c", "text": "The arc length at radius $r$ for an angle measured in radians, since an angle in radians is the ratio of arc length to radius." },
+                            { "id": "d", "text": "The arc length at radius $r$ for an angle measured in radians, degrees or revolutions, since multiplying by the radius converts any angle into a length.", "hint": "Consider one full revolution of the reel, expressed in radians, in degrees and in revolutions." }
                           ],
                           "correctOptionId": "c"
                         },
@@ -411,9 +410,9 @@
                           "prompt": "What does the term $\\omega_0 t$ represent in $\\theta = \\omega_0 t + \\frac{1}{2} \\alpha t^2$?",
                           "concept": "Rotation with constant angular acceleration",
                           "options": [
-                            { "id": "a", "text": "The total angular displacement of the reel over the interval, since angular displacement equals angular velocity multiplied by the elapsed time.", "hint": "Write down knowns and unknowns: the reel starts from rest, so $\\omega_0 t = 0$ here, yet the reel turns and winds in the hose." },
+                            { "id": "a", "text": "The total angular displacement of the reel over the interval, since angular displacement equals angular velocity multiplied by the elapsed time.", "hint": "Consider a merry-go-round pushed from rest. How far would its initial angular velocity alone turn it?" },
                             { "id": "b", "text": "The angular displacement the reel would undergo in time $t$ if it continued rotating at its initial angular velocity, with no angular acceleration." },
-                            { "id": "c", "text": "The angular displacement the reel undergoes in time $t$ while rotating at its average angular velocity over the interval.", "hint": "Write down knowns and unknowns: $\\omega_0$ is the reel's angular velocity at the start of the interval, and the angular acceleration changes that angular velocity as time passes." }
+                            { "id": "c", "text": "The angular displacement the reel undergoes in time $t$ while rotating at its average angular velocity over the interval.", "hint": "Consider what the subscript 0 in $\\omega_0$ denotes." }
                           ],
                           "correctOptionId": "b"
                         },
@@ -424,9 +423,9 @@
                           "prompt": "What does the term $\\frac{1}{2} \\alpha t^2$ represent in $\\theta = \\omega_0 t + \\frac{1}{2} \\alpha t^2$?",
                           "concept": "Rotation with constant angular acceleration",
                           "options": [
-                            { "id": "a", "text": "The additional angular displacement due to the angular acceleration, with the factor $\\frac{1}{2}$ compensating for the squaring of the time $t$.", "hint": "Write down relevant equations: from $\\omega = \\omega_0 + \\alpha t$, the angular velocity the reel gains increases steadily from zero to $\\alpha t$ over the interval. Consider its average value." },
-                            { "id": "b", "text": "The additional angular displacement produced by the angular velocity the reel gains, $\\alpha t$, acting over the entire time $t$.", "hint": "Write down relevant equations: from $\\omega = \\omega_0 + \\alpha t$, the angular velocity the reel gains is zero at the start of the interval and reaches $\\alpha t$ only at the end." },
-                            { "id": "c", "text": "The additional angular displacement due to the angular acceleration: the angular velocity gained increases steadily from zero to $\\alpha t$, so its average over the time $t$ is $\\frac{1}{2} \\alpha t$." }
+                            { "id": "a", "text": "The additional angular displacement due to the angular acceleration, with the factor $\\frac{1}{2}$ compensating for the squaring of the time $t$.", "hint": "Consider how the angular velocity the reel gains changes over the interval." },
+                            { "id": "b", "text": "The additional angular displacement produced by the angular velocity the reel gains, $\\alpha t$, acting over the entire time $t$.", "hint": "Consider how the angular velocity the reel gains changes over the interval." },
+                            { "id": "c", "text": "The additional angular displacement due to the angular velocity the reel gains, which grows steadily from zero to $\\alpha t$." }
                           ],
                           "correctOptionId": "c"
                         },
@@ -438,34 +437,34 @@
                           "fields": [
                             { "symbol": "s", "answer": "6.75 m", "tolerance": 0.02 }
                           ],
-                          "hint": "Solve: substitute the known quantities, with their units, into the relevant equations you wrote down, and confirm that the result has units of length.",
-                          "explanation": "Each of the three equations for $s$ gives the same length.\n\nFrom the reel's rotation: $\\theta = \\omega_0 t + \\frac{1}{2} \\alpha t^2 = 0 + \\frac{1}{2}(15\\,\\mathrm{rad/s^2})(3.00\\,\\mathrm{s})^2 = 67.5\\,\\mathrm{rad}$, so $s = r\\theta = (0.10\\,\\mathrm{m})(67.5\\,\\mathrm{rad}) = 6.75\\,\\mathrm{m}$.\n\nFrom the hose's acceleration: $a = r\\alpha = (0.10\\,\\mathrm{m})(15\\,\\mathrm{rad/s^2}) = 1.5\\,\\mathrm{m/s^2}$, so $s = v_0 t + \\frac{1}{2} a t^2 = 0 + \\frac{1}{2}(1.5\\,\\mathrm{m/s^2})(3.00\\,\\mathrm{s})^2 = 6.75\\,\\mathrm{m}$.\n\nFrom the hose's final velocity: $v = v_0 + at = 0 + (1.5\\,\\mathrm{m/s^2})(3.00\\,\\mathrm{s}) = 4.5\\,\\mathrm{m/s}$, or $v = r\\omega = (0.10\\,\\mathrm{m})(45\\,\\mathrm{rad/s}) = 4.5\\,\\mathrm{m/s}$, so $s = \\left(\\frac{v + v_0}{2}\\right) t = (2.25\\,\\mathrm{m/s})(3.00\\,\\mathrm{s}) = 6.75\\,\\mathrm{m}$."
+                          "hint": "Substitute the known quantities, with their units, into the relevant equations you wrote down, and confirm that the result has units of length.",
+                          "explanation": "Each of the three equations for $s$ gives the same length.\n\nFrom the reel's rotation: $\\theta = \\omega_0 t + \\frac{1}{2} \\alpha t^2 = 0 + \\frac{1}{2}(15\\,\\mathrm{rad/s^2})(3.00\\,\\mathrm{s})^2 = 67.5\\,\\mathrm{rad}$, so $s = r\\theta = (0.10\\,\\mathrm{m})(67.5\\,\\mathrm{rad}) = 6.75\\,\\mathrm{m}$.\n\nFrom the hose's final velocity: $v = r\\omega = (0.10\\,\\mathrm{m})(45\\,\\mathrm{rad/s}) = 4.5\\,\\mathrm{m/s}$, so $s = \\left(\\frac{v + v_0}{2}\\right) t = (2.25\\,\\mathrm{m/s})(3.00\\,\\mathrm{s}) = 6.75\\,\\mathrm{m}$.\n\nUsing the hose's acceleration in $s = v_0 t + \\frac{1}{2} a t^2$ gives the same $6.75\\,\\mathrm{m}$."
                         },
                         {
                           "id": "d",
                           "kind": "choice",
-                          "prompt": "What physical quantity does $\\alpha$ represent?",
+                          "prompt": "What does the reel's angular acceleration, $\\alpha$, describe?",
                           "concept": "Angular acceleration",
                           "options": [
-                            { "id": "a", "text": "Angular velocity", "hint": "Check the units: angular velocity, the rate at which the reel's angular position changes, is measured in $\\mathrm{rad/s}$, while the problem gives $\\alpha$ in $\\mathrm{rad/s^2}$." },
-                            { "id": "b", "text": "Tangential acceleration", "hint": "Check the units: tangential acceleration is the linear acceleration of a point along its circular path, measured in $\\mathrm{m/s^2}$, while the problem gives $\\alpha$ in $\\mathrm{rad/s^2}$. The two are related by $a = r\\alpha$." },
-                            { "id": "c", "text": "Centripetal acceleration", "hint": "Draw a diagram to help visualize and gain intuition, marking the acceleration of a point on the rim that is directed toward the axis. That centripetal acceleration is present whenever the reel rotates, even at a constant rate, whereas $\\alpha$ describes how the reel's rate of rotation changes." },
-                            { "id": "d", "text": "Angular acceleration" }
+                            { "id": "a", "text": "The rate at which the reel rotates at each instant", "hint": "Check the units the problem gives for $\\alpha$." },
+                            { "id": "b", "text": "The rate at which a point on the rim gains speed along its path", "hint": "Check the units the problem gives for $\\alpha$." },
+                            { "id": "c", "text": "The acceleration of a point on the rim directed toward the reel's axis", "hint": "Consider a reel turning at a constant rate. Which of its accelerations would be zero?" },
+                            { "id": "d", "text": "The rate at which the reel's angular velocity changes" }
                           ],
                           "correctOptionId": "d"
                         },
                         {
                           "id": "e",
                           "kind": "numeric",
-                          "prompt": "At $t = 0$ the reel is at rest. What is its acceleration of the hose at that instant?",
+                          "prompt": "At $t = 0$ the reel is at rest. What is the acceleration of the hose at that instant?",
                           "concept": "Instantaneous acceleration",
                           "answer": 1.5,
                           "unit": "$\\mathrm{m/s^2}$",
                           "tolerance": 0,
                           "incorrectAnswers": [
-                            { "value": 0, "hint": "Write down knowns and unknowns: being at rest fixes the reel's angular velocity at $t = 0$, while its angular acceleration of $15\\,\\mathrm{rad/s^2}$ applies from that instant onward." }
+                            { "value": 0, "hint": "Consider a car stopped at a light at the instant the driver presses the accelerator. Is it accelerating at that instant?" }
                           ],
-                          "hint": "Write down relevant equations: the hose moves with the reel's surface at radius $r$, so its acceleration is $a = r\\alpha$, which is in $\\mathrm{m/s^2}$ when $r$ is in meters.",
+                          "hint": "Write down relevant equations. Consider how the hose moves relative to the reel's rim, and check your unit conversions.",
                           "explanation": "Starting from rest sets the reel's initial angular velocity to zero; its angular acceleration is $15\\,\\mathrm{rad/s^2}$ from $t = 0$ onward, so the hose's acceleration at that instant is $a = r\\alpha = (0.10\\,\\mathrm{m})(15\\,\\mathrm{rad/s^2}) = 1.5\\,\\mathrm{m/s^2}$."
                         }
                       ]
@@ -474,14 +473,435 @@
                       "id": "q-arm-muscles",
                       "kind": "core",
                       "prompt": "The triceps muscle in the back of the upper arm extends the forearm. This muscle in a professional boxer exerts a force of $2.00 \\times 10^{3}\\,\\mathrm{N}$ with an effective perpendicular lever arm of $3.00\\,\\mathrm{cm}$, producing an angular acceleration of the forearm of $120\\,\\mathrm{rad/s^2}$. What is the moment of inertia of the boxer's forearm?",
-                      "parts": []
+                      "parts": [
+                        {
+                          "id": "a",
+                          "kind": "choice",
+                          "prompt": "What does the moment of inertia of the forearm describe?",
+                          "concept": "Moment of inertia",
+                          "options": [
+                            { "id": "a", "text": "The forearm's mass", "hint": "Consider starting your forearm rotating about your elbow and then about its midpoint. Would the effort be the same?" },
+                            { "id": "b", "text": "The forearm's resistance to angular acceleration about the elbow" },
+                            { "id": "c", "text": "A property of the forearm that changes with its angular acceleration", "hint": "Consider what the word inertia denotes." },
+                            { "id": "d", "text": "The torque needed to keep the forearm rotating about the elbow", "hint": "Check the units of moment of inertia." }
+                          ],
+                          "correctOptionId": "b",
+                          "explanation": "The moment of inertia measures a body's resistance to angular acceleration about a given axis."
+                        },
+                        {
+                          "id": "b",
+                          "kind": "equation",
+                          "prompt": "Which equation gives the moment of inertia of the forearm?",
+                          "concept": "Newton's second law for rotation",
+                          "symbol": "",
+                          "answer": [
+                            { "id": "torque", "value": "I = \\frac{\\tau}{\\alpha}" },
+                            "I = \\frac{r F \\sin\\theta}{\\alpha}",
+                            "I = \\frac{R F \\sin\\theta}{\\alpha}",
+                            "I = \\frac{r_{\\perp} F}{\\alpha}",
+                            "I = \\frac{r F}{\\alpha}",
+                            "I = \\frac{R F}{\\alpha}"
+                          ],
+                          "incorrectAnswers": [
+                            { "value": "\\tau = I \\alpha", "hint": "Proper formulae should have the isolated variable in the left assignment of the equation." },
+                            { "value": "I = \\frac{F}{\\alpha}", "hint": "Check whether each quantity in your equation is a rotational quantity." },
+                            { "value": "I = \\frac{\\tau}{\\omega}", "hint": "Check the units of $\\tau/\\omega$." }
+                          ],
+                          "hint": "Write down relevant equations. Consider what the triceps force does to the forearm about the elbow.",
+                          "explanation": "This is Newton's second law for rotation, solved for the moment of inertia."
+                        },
+                        {
+                          "id": "torque-equation",
+                          "kind": "equation",
+                          "showIf": { "part": "b", "answer": "torque" },
+                          "prompt": "Which equation gives the torque the triceps exerts on the forearm?",
+                          "concept": "Torque",
+                          "symbol": "",
+                          "answer": [
+                            "\\tau = r F \\sin\\theta",
+                            "\\tau = R F \\sin\\theta",
+                            "\\tau = r_{\\perp} F",
+                            "\\tau = r F",
+                            "\\tau = R F"
+                          ],
+                          "incorrectAnswers": [
+                            { "value": "\\tau = F", "hint": "Consider pushing a door with the same force near its hinges and then near its handle." }
+                          ],
+                          "hint": "Draw a force diagram of the forearm, marking the elbow and the triceps force."
+                        },
+                        {
+                          "id": "knowns",
+                          "kind": "quantities",
+                          "prompt": "What is the quantity of each known variable?",
+                          "concept": "Known quantities",
+                          "fields": [
+                            { "symbol": "F", "answer": "2.00 \\times 10^3 N" },
+                            { "symbol": "r", "answer": "3.00 cm" },
+                            { "symbol": "\\theta", "answer": "90 deg", "tolerance": 0.001 },
+                            { "symbol": "\\alpha", "answer": "120 rad/s^2" }
+                          ],
+                          "hint": "Write down knowns and unknowns, with their units. Reread how the problem describes the lever arm."
+                        },
+                        {
+                          "id": "i-alpha",
+                          "kind": "choice",
+                          "prompt": "What does the product $I\\alpha$ represent in $\\tau = I\\alpha$?",
+                          "concept": "Newton's second law for rotation",
+                          "options": [
+                            { "id": "a", "text": "The net torque needed to keep the forearm rotating at a constant angular velocity.", "hint": "Consider a bicycle wheel spinning freely at a constant rate. Does it need a torque to keep spinning?" },
+                            { "id": "b", "text": "The forearm's mass multiplied by the linear acceleration of its tip.", "hint": "Check the units of $I\\alpha$." },
+                            { "id": "c", "text": "The net torque needed to give the forearm an angular acceleration $\\alpha$ about the elbow." }
+                          ],
+                          "correctOptionId": "c"
+                        },
+                        {
+                          "id": "r-f-sin-theta",
+                          "kind": "choice",
+                          "prompt": "What does the product $rF\\sin\\theta$ represent in $\\tau = rF\\sin\\theta$?",
+                          "concept": "Torque",
+                          "options": [
+                            { "id": "a", "text": "The turning effect of the triceps force on the forearm about the elbow." },
+                            { "id": "b", "text": "The force the triceps exerts on the forearm, expressed in rotational form.", "hint": "Check the units of $rF\\sin\\theta$." }
+                          ],
+                          "correctOptionId": "a"
+                        },
+                        {
+                          "id": "sin-theta",
+                          "kind": "choice",
+                          "prompt": "What is the role of the factor $\\sin\\theta$ in $\\tau = rF\\sin\\theta$?",
+                          "concept": "Torque",
+                          "options": [
+                            { "id": "a", "text": "It selects the component of the force directed along the forearm, toward or away from the elbow, which is the component that turns the forearm.", "hint": "Consider pulling a door's handle straight away from its hinges. Does the door turn?" },
+                            { "id": "b", "text": "It selects the component of the force perpendicular to $r$, $F\\sin\\theta$, which is the component that turns the forearm." }
+                          ],
+                          "correctOptionId": "b"
+                        },
+                        {
+                          "id": "lever-arm",
+                          "kind": "choice",
+                          "prompt": "What does the effective perpendicular lever arm of $3.00\\,\\mathrm{cm}$ represent?",
+                          "concept": "Lever arm",
+                          "options": [
+                            { "id": "a", "text": "The perpendicular distance from the elbow to the line along which the triceps force acts." },
+                            { "id": "b", "text": "The distance along the forearm from the elbow to the point where the triceps tendon attaches.", "hint": "Draw a force diagram, extending the triceps force along its line of action." }
+                          ],
+                          "correctOptionId": "a"
+                        },
+                        {
+                          "id": "solution",
+                          "kind": "quantities",
+                          "prompt": "What is the quantity of $I$?",
+                          "concept": "Moment of inertia",
+                          "fields": [
+                            {
+                              "symbol": "I",
+                              "answer": ["0.500 kg m^2", "0.500 kg m^2/rad"],
+                              "tolerance": 0.02,
+                              "incorrectAnswers": [
+                                { "value": "50 kg m^2", "hint": "Check the your unit conversions and make sure you are dealing with the same order of magnitude!" },
+                                { "value": "50 kg m^2/rad", "hint": "Check the your unit conversions and make sure you are dealing with the same order of magnitude!" }
+                              ]
+                            }
+                          ],
+                          "hint": "Substitute the known quantities, with their units, into the relevant equations you wrote down, and confirm that the result has units of $\\mathrm{kg \\cdot m^2}$.",
+                          "explanation": "The torque the triceps exerts about the elbow is $\\tau = rF\\sin\\theta = (0.0300\\,\\mathrm{m})(2.00 \\times 10^{3}\\,\\mathrm{N})(\\sin 90^\\circ) = 60.0\\,\\mathrm{N \\cdot m}$, so $I = \\frac{\\tau}{\\alpha} = \\frac{60.0\\,\\mathrm{N \\cdot m}}{120\\,\\mathrm{rad/s^2}} = 0.500\\,\\mathrm{kg \\cdot m^2}$. The radian is the ratio of an arc length to a radius, so it carries no dimension, and $\\mathrm{N \\cdot m \\cdot s^2} = \\mathrm{kg \\cdot m^2}$."
+                        },
+                        {
+                          "id": "d",
+                          "kind": "choice",
+                          "prompt": "If the triceps exerted a larger force with the same lever arm, what would happen to the forearm's moment of inertia?",
+                          "concept": "Moment of inertia",
+                          "options": [
+                            { "id": "a", "text": "It would increase.", "hint": "Consider pushing a door harder. Does the door itself change?" },
+                            { "id": "b", "text": "It would decrease.", "hint": "Consider pushing a door harder. Does the door itself change?" },
+                            { "id": "c", "text": "It would remain the same." }
+                          ],
+                          "correctOptionId": "c",
+                          "explanation": "The moment of inertia depends only on the forearm's mass and how that mass is distributed about the elbow, and a larger triceps force changes neither."
+                        },
+                        {
+                          "id": "e",
+                          "kind": "numeric",
+                          "prompt": "If the triceps force doubled to $4.00 \\times 10^{3}\\,\\mathrm{N}$ with the same lever arm, what would the forearm's angular acceleration be?",
+                          "concept": "Newton's second law for rotation",
+                          "answer": 240,
+                          "unit": "$\\mathrm{rad/s^2}$",
+                          "incorrectAnswers": [
+                            { "value": 120, "hint": "Consider pushing a door twice as hard. Would it swing open at the same rate?" }
+                          ],
+                          "hint": "Write down relevant equations. Consider which quantities change when the force doubles and which stay the same.",
+                          "explanation": "The doubled force produces a torque of $\\tau = rF\\sin\\theta = (0.0300\\,\\mathrm{m})(4.00 \\times 10^{3}\\,\\mathrm{N})(\\sin 90^\\circ) = 120\\,\\mathrm{N \\cdot m}$. The forearm's moment of inertia is unchanged, so $\\alpha = \\frac{\\tau}{I} = \\frac{120\\,\\mathrm{N \\cdot m}}{0.500\\,\\mathrm{kg \\cdot m^2}} = 240\\,\\mathrm{rad/s^2}$."
+                        }
+                      ]
                     },
                     {
                       "id": "q-ball-on-rod",
                       "kind": "core",
                       "prompt": "A ball attached to a massless rod is able to swing in a vertical circle as shown below. The ball is initially in the position shown below and has a speed of $3\\,\\mathrm{m/s}$. The rod has a length of $0.6\\,\\mathrm{m}$.\n\na. What will be the velocity of the ball when it reaches its lowest point?\n\nb. What will be the velocity of the ball when it reaches its highest point?\n\nc. If the length of the rod were tripled to $1.8\\,\\mathrm{m}$, would the ball be able to make a full rotation given its initial position and velocity?",
                       "figure": "ball-on-rod",
-                      "parts": []
+                      "parts": [
+                        {
+                          "id": "energy-conservation",
+                          "kind": "choice",
+                          "prompt": "Why is the ball's mechanical energy at the lowest point equal to its initial mechanical energy?",
+                          "concept": "Conservation of mechanical energy",
+                          "options": [
+                            { "id": "a", "text": "Only gravity does work on the ball, because the rod's force is always perpendicular to its velocity." },
+                            { "id": "b", "text": "The rod's force on the ball does negative work that balances the work gravity does on it.", "hint": "Draw a force diagram of the ball partway through its swing, including its direction of motion." }
+                          ],
+                          "correctOptionId": "a",
+                          "explanation": "The rod's force on the ball acts along the rod, perpendicular to the ball's velocity at every instant, so the rod does no work on the ball. Gravity, a conservative force, is the only force that does work, so the ball's mechanical energy is conserved."
+                        },
+                        {
+                          "id": "lowest-equation",
+                          "kind": "equation",
+                          "prompt": "Which equation gives the ball's speed at the lowest point? Label the initial position $i$ and the lowest point $f$.",
+                          "concept": "Conservation of mechanical energy",
+                          "symbol": "",
+                          "answer": [
+                            "v_f = \\sqrt{v_i^2 + 2 g h_i}",
+                            "v_f = \\sqrt{v_i^2 + 2 g h_i - 2 g h_f}",
+                            "v_f = \\sqrt{v_i^2 + 2 g (r + r \\sin\\theta)}",
+                            "v_f = \\sqrt{v_i^2 + 2 g (L + L \\sin\\theta)}"
+                          ],
+                          "incorrectAnswers": [
+                            { "value": "\\frac{1}{2} m v_f^2 = \\frac{1}{2} m v_i^2 + m g h_i", "hint": "Proper formulae should have the isolated variable in the left assignment of the equation." },
+                            { "value": "v_f^2 = v_i^2 + 2 g h_i", "hint": "Proper formulae should have the isolated variable in the left assignment of the equation." },
+                            { "value": "v_f^2 = v_i^2 + 2 g h_i - 2 g h_f", "hint": "Proper formulae should have the isolated variable in the left assignment of the equation." }
+                          ],
+                          "hint": "Write down relevant equations for the ball at its initial position and at its lowest point.",
+                          "explanation": "Conservation of mechanical energy between the initial position and the lowest point gives $\\frac{1}{2}mv_f^2 + mgh_f = \\frac{1}{2}mv_i^2 + mgh_i$, which is solved for $v_f$."
+                        },
+                        {
+                          "id": "initial-height",
+                          "kind": "equation",
+                          "prompt": "Which equation gives $h_i$, the ball's initial height above the lowest point of the circle?",
+                          "concept": "Initial height",
+                          "symbol": "",
+                          "answer": [
+                            "h_i = r + r \\sin\\theta",
+                            "h_i = L + L \\sin\\theta"
+                          ],
+                          "incorrectAnswers": [
+                            { "value": "h_i = r \\sin\\theta", "hint": "Mark on your diagram the level from which $h_i$ is measured." },
+                            { "value": "h_i = L \\sin\\theta", "hint": "Mark on your diagram the level from which $h_i$ is measured." },
+                            { "value": "h_i = r + r \\cos\\theta", "hint": "Mark on your diagram the line from which the $20^\\circ$ angle is measured." },
+                            { "value": "h_i = L + L \\cos\\theta", "hint": "Mark on your diagram the line from which the $20^\\circ$ angle is measured." }
+                          ],
+                          "hint": "Annotate the diagram, marking the pivot, the lowest point of the circle and the ball's initial position."
+                        },
+                        {
+                          "id": "r-sin-theta",
+                          "kind": "choice",
+                          "prompt": "What does $r\\sin\\theta$ represent in $h_i = r + r\\sin\\theta$?",
+                          "concept": "Height above the pivot",
+                          "options": [
+                            { "id": "a", "text": "The ball's initial height above the lowest point of the circle", "hint": "Annotate the diagram, marking the pivot and the lowest point of the circle." },
+                            { "id": "b", "text": "The height of the ball's initial position above the pivot" },
+                            { "id": "c", "text": "The length of the arc from the horizontal through the pivot to the ball's initial position", "hint": "Consider the height of a hilltop and the length of the trail that winds up to it." }
+                          ],
+                          "correctOptionId": "b",
+                          "explanation": "The pivot lies a distance $r$ above the lowest point of the circle, and the rod makes an angle $\\theta = 20^\\circ$ with the horizontal, so the ball's initial position lies $r\\sin\\theta$ above the pivot."
+                        },
+                        {
+                          "id": "knowns",
+                          "kind": "quantities",
+                          "prompt": "What is the quantity of each known variable?",
+                          "concept": "Known quantities",
+                          "fields": [
+                            {
+                              "symbol": "h_i",
+                              "answer": "0.805 m",
+                              "tolerance": 0.02,
+                              "incorrectAnswers": [
+                                { "value": "0.205 m", "hint": "Consider where you have placed the zero of height on your diagram." }
+                              ]
+                            },
+                            { "symbol": "v_i", "answer": "3 m/s" },
+                            { "symbol": "r", "answer": "0.6 m" }
+                          ],
+                          "hint": "Write down knowns for the whole problem, with their units."
+                        },
+                        {
+                          "id": "lowest-knowns",
+                          "kind": "quantities",
+                          "prompt": "What is the quantity of each known variable at the lowest point?",
+                          "concept": "Known quantities",
+                          "fields": [
+                            { "symbol": "h_f", "answer": "0 m" }
+                          ],
+                          "hint": "Write down knowns and unknowns for this part specifically."
+                        },
+                        {
+                          "id": "kinetic-energy",
+                          "kind": "choice",
+                          "prompt": "What does $\\frac{1}{2}mv_i^2$ represent in $\\frac{1}{2}mv_f^2 = \\frac{1}{2}mv_i^2 + mgh_i$?",
+                          "concept": "Kinetic energy",
+                          "options": [
+                            { "id": "a", "text": "The ball's kinetic energy at its initial position, directed along its initial velocity", "hint": "Consider whether the ball would have different kinetic energies moving to the left and to the right at the same speed." },
+                            { "id": "b", "text": "The ball's kinetic energy at its initial position, a scalar that depends only on its speed" }
+                          ],
+                          "correctOptionId": "b"
+                        },
+                        {
+                          "id": "potential-energy",
+                          "kind": "choice",
+                          "prompt": "What does $mgh_i$ represent in $\\frac{1}{2}mv_f^2 = \\frac{1}{2}mv_i^2 + mgh_i$?",
+                          "concept": "Gravitational potential energy",
+                          "options": [
+                            { "id": "a", "text": "The ball's gravitational potential energy at its initial position, measured from the lowest point" },
+                            { "id": "b", "text": "The work gravity does on the ball along its path to the lowest point, which grows with the length of that path", "hint": "Consider two frictionless slides of different shapes that start and end at the same heights." }
+                          ],
+                          "correctOptionId": "a"
+                        },
+                        {
+                          "id": "mass",
+                          "kind": "choice",
+                          "prompt": "How would the ball's speed at the lowest point change if its mass were doubled?",
+                          "concept": "Independence of speed from mass",
+                          "options": [
+                            { "id": "a", "text": "It would increase, because gravity pulls harder on a heavier ball.", "hint": "Consider dropping a heavy ball and a light ball from the same height, neglecting air resistance." },
+                            { "id": "b", "text": "It would not change, because both energies are proportional to the ball's mass." }
+                          ],
+                          "correctOptionId": "b"
+                        },
+                        {
+                          "id": "lowest-solution",
+                          "kind": "quantities",
+                          "prompt": "What is the quantity of $v_f$ at the lowest point?",
+                          "concept": "Speed at the lowest point",
+                          "fields": [
+                            {
+                              "symbol": "v_f",
+                              "answer": "4.98 m/s",
+                              "tolerance": 0.02,
+                              "incorrectAnswers": [
+                                { "value": "3.61 m/s", "hint": "Consider where you have placed the zero of height on your diagram." }
+                              ]
+                            }
+                          ],
+                          "hint": "Substitute the known quantities, with their units, into the relevant equations you wrote down, and confirm that the result has units of $\\mathrm{m/s}$.",
+                          "explanation": "The ball's initial height is $h_i = r + r\\sin\\theta = 0.6\\,\\mathrm{m} + (0.6\\,\\mathrm{m})\\sin 20^\\circ = 0.805\\,\\mathrm{m}$, so $v_f = \\sqrt{v_i^2 + 2gh_i} = \\sqrt{(3\\,\\mathrm{m/s})^2 + 2(9.8\\,\\mathrm{m/s^2})(0.805\\,\\mathrm{m})} = 4.98\\,\\mathrm{m/s}$."
+                        },
+                        {
+                          "id": "lowest-check",
+                          "kind": "choice",
+                          "prompt": "How does the ball's speed at the lowest point compare with its initial speed?",
+                          "concept": "Conversion of potential energy to kinetic energy",
+                          "options": [
+                            { "id": "a", "text": "It is greater: as the ball descends, gravitational potential energy is converted into kinetic energy." },
+                            { "id": "b", "text": "It is the same, since an object moving in a circle moves at constant speed.", "hint": "Consider a child on a swing. Where along the arc does the child move fastest?" }
+                          ],
+                          "correctOptionId": "a"
+                        },
+                        {
+                          "id": "highest-equation",
+                          "kind": "equation",
+                          "prompt": "Which equation gives the ball's speed at the highest point? Label the initial position $i$ and the highest point $f$.",
+                          "concept": "Conservation of mechanical energy",
+                          "symbol": "",
+                          "answer": [
+                            "v_f = \\sqrt{v_i^2 + 2 g h_i - 2 g h_f}",
+                            "v_f = \\sqrt{v_i^2 + 2 g (r + r \\sin\\theta) - 4 g r}",
+                            "v_f = \\sqrt{v_i^2 + 2 g (L + L \\sin\\theta) - 4 g L}"
+                          ],
+                          "incorrectAnswers": [
+                            { "value": "\\frac{1}{2} m v_f^2 + m g h_f = \\frac{1}{2} m v_i^2 + m g h_i", "hint": "Proper formulae should have the isolated variable in the left assignment of the equation." },
+                            { "value": "v_f^2 = v_i^2 + 2 g h_i - 2 g h_f", "hint": "Proper formulae should have the isolated variable in the left assignment of the equation." }
+                          ],
+                          "hint": "Write down relevant equations for this part specifically.",
+                          "explanation": "Conservation of mechanical energy between the initial position and the highest point gives $\\frac{1}{2}mv_f^2 + mgh_f = \\frac{1}{2}mv_i^2 + mgh_i$. The mass cancels, so $v_f^2 = v_i^2 + 2gh_i - 2gh_f$ and $v_f = \\sqrt{v_i^2 + 2gh_i - 2gh_f}$."
+                        },
+                        {
+                          "id": "highest-knowns",
+                          "kind": "quantities",
+                          "prompt": "What is the quantity of each known variable at the highest point?",
+                          "concept": "Known quantities",
+                          "fields": [
+                            {
+                              "symbol": "h_f",
+                              "answer": "1.2 m",
+                              "incorrectAnswers": [
+                                { "value": "0.6 m", "hint": "Consider where you have placed the zero of height on your diagram." }
+                              ]
+                            }
+                          ],
+                          "hint": "Write down knowns and unknowns for this part specifically."
+                        },
+                        {
+                          "id": "highest-potential-energy",
+                          "kind": "choice",
+                          "prompt": "What does $mgh_f$ represent in $\\frac{1}{2}mv_f^2 + mgh_f = \\frac{1}{2}mv_i^2 + mgh_i$?",
+                          "concept": "Gravitational potential energy",
+                          "options": [
+                            { "id": "a", "text": "All of the ball's mechanical energy at the highest point, since the ball momentarily stops there", "hint": "Compare $mgh_f$ with $mgh_i$ on the other side of the equation." },
+                            { "id": "b", "text": "The ball's gravitational potential energy at the highest point, measured from the lowest point" }
+                          ],
+                          "correctOptionId": "b"
+                        },
+                        {
+                          "id": "highest-solution",
+                          "kind": "quantities",
+                          "prompt": "What is the quantity of $v_f$ at the highest point?",
+                          "concept": "Speed at the highest point",
+                          "fields": [
+                            {
+                              "symbol": "v_f",
+                              "answer": "1.12 m/s",
+                              "tolerance": 0.05,
+                              "incorrectAnswers": [
+                                { "value": "0 m/s", "hint": "Consider a cyclist coasting over the crest of a hill. Must the cyclist stop at the top?" },
+                                { "value": "3.61 m/s", "hint": "Consider where you have placed the zero of height on your diagram." }
+                              ]
+                            }
+                          ],
+                          "hint": "Substitute the known quantities, with their units, into the relevant equations you wrote down, and confirm that the result has units of $\\mathrm{m/s}$.",
+                          "explanation": "The highest point lies $h_f = 1.2\\,\\mathrm{m}$ above the lowest point, so $v_f = \\sqrt{v_i^2 + 2gh_i - 2gh_f} = \\sqrt{(3\\,\\mathrm{m/s})^2 + 2(9.8\\,\\mathrm{m/s^2})(0.805\\,\\mathrm{m}) - 2(9.8\\,\\mathrm{m/s^2})(1.2\\,\\mathrm{m})} = 1.12\\,\\mathrm{m/s}$."
+                        },
+                        {
+                          "id": "full-rotation-condition",
+                          "kind": "choice",
+                          "prompt": "What must be true for the ball to complete a full rotation on the rod?",
+                          "concept": "Condition for a full rotation",
+                          "options": [
+                            { "id": "a", "text": "Its mechanical energy must be enough to carry it to the highest point." },
+                            { "id": "b", "text": "Its speed at the highest point must be at least $\\sqrt{gr}$.", "hint": "Consider what a rigid rod can do at the top of the circle that a string cannot." }
+                          ],
+                          "correctOptionId": "a",
+                          "explanation": "A rigid rod can pull or push on the ball, so it holds the ball on the circle at any speed, including at the highest point. The ball therefore completes a full rotation if its mechanical energy is enough to carry it to the highest point."
+                        },
+                        {
+                          "id": "rotation-knowns",
+                          "kind": "quantities",
+                          "prompt": "With the rod lengthened to $1.8\\,\\mathrm{m}$, what is the quantity of each known variable?",
+                          "concept": "Known quantities",
+                          "fields": [
+                            { "symbol": "r", "answer": "1.8 m" },
+                            { "symbol": "v_i", "answer": "3 m/s" },
+                            { "symbol": "h_i", "answer": "2.42 m", "tolerance": 0.02 },
+                            {
+                              "symbol": "h_f",
+                              "answer": "3.6 m",
+                              "incorrectAnswers": [
+                                { "value": "1.8 m", "hint": "Consider where you have placed the zero of height on your diagram." }
+                              ]
+                            }
+                          ],
+                          "hint": "Write down the new knowns, with their units."
+                        },
+                        {
+                          "id": "full-rotation",
+                          "kind": "choice",
+                          "prompt": "Would the ball be able to make a full rotation given its initial position and velocity?",
+                          "concept": "Full rotation",
+                          "options": [
+                            { "id": "a", "text": "Yes", "hint": "Consider how lengthening the rod changes both the ball's starting height and the height it must reach." },
+                            { "id": "b", "text": "No" }
+                          ],
+                          "correctOptionId": "b",
+                          "explanation": "With $r = 1.8\\,\\mathrm{m}$, the ball starts at $h_i = r + r\\sin\\theta = 1.8\\,\\mathrm{m} + (1.8\\,\\mathrm{m})\\sin 20^\\circ = 2.42\\,\\mathrm{m}$, so its initial mechanical energy per unit mass is $\\frac{1}{2}v_i^2 + gh_i = \\frac{1}{2}(3\\,\\mathrm{m/s})^2 + (9.8\\,\\mathrm{m/s^2})(2.42\\,\\mathrm{m}) = 28.2\\,\\mathrm{m^2/s^2}$. Reaching the highest point, $h_f = 2r = 3.6\\,\\mathrm{m}$, requires $gh_f = (9.8\\,\\mathrm{m/s^2})(3.6\\,\\mathrm{m}) = 35.3\\,\\mathrm{m^2/s^2}$. The initial mechanical energy is less than this, so the ball cannot complete a full rotation."
+                        }
+                      ]
                     }
                   ],
                   "coreQuestionIds": [

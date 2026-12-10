@@ -6,6 +6,7 @@ export default function HomePage() {
   return (
     <main>
       <h1>Course catalog</h1>
+      <p>These adaptive-feedback quizzes are created by Wellesley College students to help their peers build conceptual scaffolding and self-efficacy.</p>
       <p>Choose a quiz. Content is loaded from <code>src/data/catalog.json</code>.</p>
       <ul className={styles.tree}>
         {catalog.departments.map((department) => (

@@ -16,7 +16,7 @@ const KEYBOARD_LAYOUTS: (VirtualKeyboardLayout | "alphabetic")[] = [
     label: "123",
     rows: [
       ["7", "8", "9", "\\frac{#@}{#?}", "#@^{2}", "#@^{#?}", "\\sqrt{#0}", "(", ")", "[backspace]"],
-      ["4", "5", "6", "\\times", "+", "-", "#@_{#?}", "\\sin", "\\cos", "\\tan"],
+      ["4", "5", "6", "\\times", "+", "-", "#@_{#?}", "#@_{\\perp}", "\\sin", "\\cos", "\\tan"],
       ["1", "2", "3", "0", ".", "=", "\\pi", "\\Delta", "[left]", "[right]"],
     ],
   },

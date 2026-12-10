@@ -89,7 +89,7 @@ export type IncorrectQuantity = {
 
 export type QuantityField = {
   symbol: string;
-  answer: string;
+  answer: string | string[];
   tolerance?: number;
   incorrectAnswers?: IncorrectQuantity[];
 };
@@ -119,6 +119,7 @@ export type Quiz = {
   id: string;
   title: string;
   description: string;
+  authors: string;
   coreQuestionIds: string[]; // IDs of core questions, in display order
   questions: CoreQuestion[];
 };

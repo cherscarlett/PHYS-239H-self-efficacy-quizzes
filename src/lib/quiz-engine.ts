@@ -3,7 +3,7 @@ import {
 } from "@/lib/expression";
 import { acceptsQuantity, parseQuantity, sameQuantity } from "@/lib/quantity";
 import type {
-  CoreQuestion, EquationPart, NumericPart, QuantitiesPart, QuestionPart, Quiz, TextPart,
+  CoreQuestion, EquationPart, NumericPart, QuantitiesPart, QuantityField, QuestionPart, Quiz, TextPart,
 } from "@/lib/quiz-types";
 
 export type AnswerAttempt = {
@@ -66,10 +66,15 @@ function quantityMatches(text: string, target: string, tolerance: number): boole
   return sameQuantity(parseQuantity(text), parseQuantity(target), tolerance);
 }
 
+function quantityAnswers(field: QuantityField): string[] {
+  return Array.isArray(field.answer) ? field.answer : [field.answer];
+}
+
 export function incorrectQuantityFields(part: QuantitiesPart, text: string): boolean[] {
   return quantityEntries(text, part.fields.length).map((entry, index) => {
     const field = part.fields[index];
-    return !acceptsQuantity(parseQuantity(entry), parseQuantity(field.answer), field.tolerance ?? 0);
+    return !quantityAnswers(field).some((answer) =>
+      acceptsQuantity(parseQuantity(entry), parseQuantity(answer), field.tolerance ?? 0));
   });
 }
 
@@ -208,18 +213,23 @@ export function activePartLocations(quiz: Quiz, session: QuizSession): PartLocat
   return partLocations(quiz).filter(({ question, part }) => isPartActive(question, part, session.attempts));
 }
 
-export function currentPartIndex(quiz: Quiz, session: QuizSession): number {
-  const active = activePartLocations(quiz, session);
-  if (session.phase === "complete") return active.length;
-  const index = active.findIndex((location) =>
-    location.questionIndex === session.questionIndex && location.partIndex === session.partIndex);
-  return Math.max(index, 0);
+export function isBeforeCurrentPart(session: QuizSession, location: PartLocation): boolean {
+  return session.phase === "complete" || location.questionIndex < session.questionIndex ||
+    (location.questionIndex === session.questionIndex && location.partIndex < session.partIndex);
 }
 
 export function acceptedAttempt(session: QuizSession, location: PartLocation): AnswerAttempt | undefined {
   return session.attempts.find((attempt) => attempt.correct &&
     attempt.questionId === location.question.id && attempt.partId === location.part.id);
 }
+
+function openPartLocations(quiz: Quiz, session: QuizSession): PartLocation[] {
+  return activePartLocations(quiz, session).filter((location) => !acceptedAttempt(session, location));
+}
+
+const clearedEntry = {
+  selectedOptionId: null, enteredValue: "", lastIncorrectOptionId: null, lastIncorrectEntry: null,
+};
 
 export function selectAnswer(session: QuizSession, optionId: string): QuizSession {
   if (session.phase !== "answering") return session;
@@ -270,16 +280,26 @@ export function submitAnswer(quiz: Quiz, session: QuizSession): QuizSession {
 
 export function advanceQuiz(quiz: Quiz, session: QuizSession): QuizSession {
   if (session.phase !== "correct" || !getCurrentCoreQuestion(quiz, session)) return session;
-  const cleared = {
-    selectedOptionId: null, enteredValue: "", lastIncorrectOptionId: null, lastIncorrectEntry: null,
-  };
-  const next = activePartLocations(quiz, session).find((location) =>
-    location.questionIndex > session.questionIndex ||
-    (location.questionIndex === session.questionIndex && location.partIndex > session.partIndex));
+  const open = openPartLocations(quiz, session);
+  const next = open.find((location) => !isBeforeCurrentPart(session, location)) ?? open[0];
   if (!next) {
-    return { ...session, ...cleared, questionIndex: quiz.coreQuestionIds.length, partIndex: 0, phase: "complete" };
+    return { ...session, ...clearedEntry, questionIndex: quiz.coreQuestionIds.length, partIndex: 0, phase: "complete" };
   }
-  return { ...session, ...cleared, questionIndex: next.questionIndex, partIndex: next.partIndex, phase: "answering" };
+  return { ...session, ...clearedEntry, questionIndex: next.questionIndex, partIndex: next.partIndex, phase: "answering" };
+}
+
+export function goToQuestion(quiz: Quiz, session: QuizSession, questionIndex: number): QuizSession {
+  if (questionIndex === session.questionIndex) return session;
+  const inQuestion = activePartLocations(quiz, session).filter((location) => location.questionIndex === questionIndex);
+  const open = inQuestion.find((location) => !acceptedAttempt(session, location));
+  if (open) return { ...session, ...clearedEntry, questionIndex, partIndex: open.partIndex, phase: "answering" };
+  const last = inQuestion.at(-1);
+  if (!last) return session;
+  const attempt = acceptedAttempt(session, last);
+  return {
+    ...session, ...clearedEntry, questionIndex, partIndex: last.partIndex, phase: "correct",
+    selectedOptionId: attempt?.optionId ?? null, enteredValue: attempt?.entry ?? "",
+  };
 }
 
 export function totalParts(quiz: Quiz, session: QuizSession): number {
@@ -287,8 +307,7 @@ export function totalParts(quiz: Quiz, session: QuizSession): number {
 }
 
 export function completedParts(quiz: Quiz, session: QuizSession): number {
-  if (session.phase === "complete") return totalParts(quiz, session);
-  return currentPartIndex(quiz, session) + (session.phase === "correct" ? 1 : 0);
+  return activePartLocations(quiz, session).filter((location) => acceptedAttempt(session, location)).length;
 }
 
 export function conceptsToStudy(quiz: Quiz, session: QuizSession): string[] {

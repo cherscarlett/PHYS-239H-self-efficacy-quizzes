@@ -71,7 +71,7 @@ function tokenize(text: string, vocabulary?: string[]): Token[] | null {
     const rest = source.slice(index);
     const space = /^\s+/.exec(rest);
     const number = /^(\d+\.?\d*|\.\d+)/.exec(rest);
-    const word = /^([A-Za-z]+)(?:_?(\d+)|_([A-Za-z]))?/.exec(rest);
+    const word = /^([A-Za-z]+)(?:_?(\d+)|_(perp|[A-Za-z]))?/.exec(rest);
     if (space) {
       index += space[0].length;
     } else if (number) {
@@ -243,7 +243,7 @@ function latexToText(latex: string): string | null {
       if (CLOSING_DELIMITERS.has(delimiter)) return ")";
       return delimiter === "." ? "" : null;
     }
-    if (LATEX_NAMES.has(name)) return ` ${name}`;
+    if (LATEX_NAMES.has(name) || name === "perp") return ` ${name}`;
     if (LATEX_ALIASES.has(name)) return ` ${LATEX_ALIASES.get(name)}`;
     if (LATEX_SPACES.has(name)) return " ";
     return LATEX_OPERATORS.get(name) ?? null;

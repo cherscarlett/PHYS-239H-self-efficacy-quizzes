@@ -179,8 +179,10 @@ function validateQuantitiesPart(part: QuantitiesPart, where: string) {
   part.fields.forEach((field, index) => {
     const at = `${where}.fields[${index}]`;
     if (typeof field?.symbol !== "string" || !field.symbol.trim()) throw new Error(`Missing symbol in ${at}`);
-    if (typeof field.answer !== "string" || !isRecognizedQuantity(field.answer)) {
-      throw new Error(`Answer in ${at} must be a number with units the quiz can read`);
+    const answers = Array.isArray(field.answer) ? field.answer : [field.answer];
+    if (answers.length === 0 ||
+        answers.some((answer) => typeof answer !== "string" || !isRecognizedQuantity(answer))) {
+      throw new Error(`Each answer in ${at} must be a number with units the quiz can read`);
     }
     if (field.tolerance !== undefined && (typeof field.tolerance !== "number" || !(field.tolerance >= 0))) {
       throw new Error(`Invalid tolerance in ${at}`);

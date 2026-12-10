@@ -50,3 +50,12 @@
 .concepts p {
   margin: 0;
 }
+
+.questions {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.questions button[aria-current="true"] {
+  font-weight: bold;
+}

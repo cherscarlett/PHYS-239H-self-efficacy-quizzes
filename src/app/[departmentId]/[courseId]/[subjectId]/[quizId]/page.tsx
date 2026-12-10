@@ -32,6 +32,8 @@ export default async function QuizPage({ params }: { params: Promise<RouteParams
         <Link href="/">Catalog</Link> / {location.department.title} ({location.department.id}) / {location.course.title} ({location.course.id}) / {location.subject.title}
       </nav>
       <h1>{location.quiz.title}</h1>
+      <small>Authors: {location.quiz.authors}</small>
+      <hr />
       <p>{location.quiz.description}</p>
       <QuizRunner key={sessionId} quiz={location.quiz} sessionId={sessionId} />
     </main>
